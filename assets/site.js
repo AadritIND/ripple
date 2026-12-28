@@ -29,8 +29,8 @@
     spark:'<path stroke="none" fill="currentColor" d="M12 0C10 9 9 10 0 12c9 2 10 3 12 12 2-9 3-10 12-12C15 10 14 9 12 0Z"/>',
     sparkle:'<path stroke="currentColor" stroke-width="4.3" d="M12 2v20M2 12h20M5 5l14 14M5 19 19 5"/>'
   };
-  const icon = (id,cls='')=>'<svg class="ic '+cls+'" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">'+icons[id]+'</svg>';
-  const brand='<a class="brand" href="index.html" aria-label="Ripple home"><img src="assets/mark.svg" width="52" height="50" alt="">ripple</a>';
+  const icon = (id,cls='')=>'<svg class="ic '+cls+'" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">'+icons[id]+'</svg>';
+  const brand='<a class="brand" href="index.html" aria-label="Ripple home"><img src="assets/mark.svg" width="52" height="50" alt="">Ripple</a>';
   const links = [['index','Home'],['playground','Playground'],['commands','Commands'],['faq','FAQ']];
   const here = document.body.dataset.page;
   if(location.protocol!=='file:'&&!reduced.matches){
@@ -47,7 +47,7 @@
   $('.mast').innerHTML=`<div class="wrap mast-inner">${brand}
     <nav id="nav" aria-label="Main">${links.map(route).join('')}<a class="mobile-get" href="download.html">Get Ripple ${icon('download')}</a></nav>
     <div class="mast-buttons"><button type="button" class="sound magnet" aria-label="Interface sounds" title="Turn interface sounds on" aria-pressed="false">${icon('sound')}</button>
-      <a class="btn dark compact" href="download.html">${icon('download')} Get Ripple</a>
+      <a class="btn dark compact" href="download.html">Get Ripple ${icon('download')}</a>
       <button type="button" class="menu" aria-label="Open navigation" aria-controls="nav" aria-expanded="false">${icon('menu')}</button>
     </div></div>`;
   $('footer').innerHTML=`<div class="wrap foot-top">${brand}<nav aria-label="Footer">${[...links,['download','Download']].map(route).join('')}</nav><a href="#top" class="totop" aria-label="Back to top">${icon('down')}</a></div><div class="wrap foot-bottom"><span>© ${new Date().getFullYear()} Ripple</span><div class="fineprint"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a></div></div>`;
@@ -90,10 +90,6 @@
   window.rippleUI.fx=clickFx;
   const arrow=id=>`<svg viewBox="0 0 104 104" class="mouse" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2=".54" y2="1"><stop stop-color="#454555"/><stop offset=".55" stop-color="#181822"/><stop offset="1" stop-color="#090911"/></linearGradient></defs><path d="M6 17Q1 2 17 7L91 36Q104 41 91 48L62 62 48 92Q41 105 35 91Z" fill="url(#${id})" stroke="#fff" stroke-width="6"/></svg>`;
   window.rippleUI.arrow=arrow;
-  $$('.ticker').forEach(el=>{
-    const text=['Open Calculator','Scroll down','Type hello','YouTube kholo','Click Search','Open Paint','Copy','Paste'];
-    el.innerHTML='<div class="track">'+Array(2).fill('<div>'+text.map((q,i)=>'<span>'+q+'</span>'+icon('sparkle')).join('')+'</div>').join('')+'</div>';
-  });
   $$('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
   $$('[data-release-note]').forEach(el=>{if(ready)el.textContent=el.dataset.releaseNote});
   $$('[data-release-link]').forEach(el=>{

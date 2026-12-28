@@ -44,8 +44,9 @@ The public contact is `aadritind@gmail.com` in both pages and `faq.html`. The si
 - `download.html` contains the release status, setup planner and installation steps.
 - `assets/interactions.js` draws the interactive waveform, saves colour preferences, estimates setup sizes and powers the legal page controls.
 - `assets/site.js` contains shared navigation, sound controls, release handling, and footer.
-- `assets/style.css` defines the base layout. `assets/printshop.css` adds the illustrated theme, responsive controls, scroll effects and print styles. Both support reduced motion.
-- `assets/computer.js` draws the animated desktop, tracks the pointer and cycles through sample commands on the screen. `assets/box.js` runs the illustrated software box and floppy disks on the download page.
+- `assets/style.css` contains the base layout and `assets/interface.css` styles the controls, responsive layouts, scroll effects and print views.
+- `assets/scene.js` renders the pointer and app icon in WebGL2. Press the graphic or a sample command to see its simulated result. The scene pauses when hidden or offscreen.
+- `assets/pointer.webp` and `assets/app.webp` show the same scenes at rest for visitors with reduced motion enabled or without hardware WebGL. Command previews remain usable in either mode.
 - `assets/fonts/OFL.txt` accompanies the Rubik font files.
 
 All page paths are relative, so the site can also live under a repository subdirectory. Interface sounds start off. The film has its own audio controls.

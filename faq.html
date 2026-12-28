@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#faf6e8">
+  <meta name="theme-color" content="#f7faff">
   <title>Frequently asked questions · Ripple</title>
   <meta name="description" content="Get answers about Windows compatibility, offline voice recognition, Hinglish, controls and privacy.">
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
   <link rel="stylesheet" href="assets/style.css">
-  <link rel="stylesheet" href="assets/printshop.css">
+  <link rel="stylesheet" href="assets/interface.css">
   <script defer src="release.js"></script>
   <script defer src="assets/site.js"></script>
   <script defer src="assets/faq.js"></script>
@@ -20,20 +20,6 @@
   <main id="main">
     <section class="guide page-pad wrap">
       <div class="page-title">
-        <svg class="stamp left-stamp" aria-hidden="true" viewBox="0 0 150 150">
-          <g transform="rotate(-12 75 75)">
-            <path d="M82 15C1 3-16 110 75 114L111 138L110 110C159 91 149 21 82 15Z" fill="var(--ink)" transform="translate(3 5)"/>
-            <path d="M82 15C1 3-16 110 75 114L111 138L110 110C159 91 149 21 82 15Z" fill="var(--sun)"/>
-            <path d="M57 54C56 32 97 31 94 52C93 66 75 63 75 76M75 91V92" stroke-width="11"/>
-          </g>
-        </svg>
-        <svg class="stamp right-stamp" aria-hidden="true" viewBox="0 0 150 150">
-          <g transform="rotate(14 75 75)">
-            <path d="M33 16H114Q137 16 137 42V84Q137 106 114 106H77L42 136L46 106H33Q12 106 12 82V39Q12 16 33 16Z" fill="var(--ink)" transform="translate(3 5)"/>
-            <path d="M33 16H114Q137 16 137 42V84Q137 106 114 106H77L42 136L46 106H33Q12 106 12 82V39Q12 16 33 16Z" fill="var(--mint)"/>
-            <path d="M38 61h2M74 61h2M110 61h2" stroke-width="16"/>
-          </g>
-        </svg>
         <p class="eyebrow"><span data-icon="sparkle"></span>Frequently asked questions</p>
         <h1>Good to <em>know.</em></h1></div>
       <div class="finder"><span data-icon="search"></span><input type="search" aria-label="Search questions and answers" placeholder="Search questions and answers" autocomplete="off" id="faq-search"></div>
@@ -73,7 +59,7 @@
         <h2>Take the <em>shortcut.</em></h2>
         <p>Select a shortcut to preview what it does in the Windows app.</p>
       </div>
-      <div class="glass shortcut-panel" data-reveal>
+      <div class="surface shortcut-panel" data-reveal>
         <div class="key-preview"><span data-icon="type"></span><div><strong>Text mode</strong><p role="status">Open the text bar and release the microphone.</p></div></div>
         <button data-mode="type" aria-pressed="true"><span>Type a request</span><span><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>R</kbd></span></button>
         <button data-mode="mic" aria-pressed="false"><span>Resume listening</span><span><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Space</kbd></span></button>

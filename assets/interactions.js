@@ -5,20 +5,17 @@
   const {reduced,icon}=window.rippleUI;
   const root=document.documentElement;
   const palettes={
-    citrus:['#fa572d','#ffcf4e','#a6e0bb','#be3818'],
-    glacier:['#55a7e2','#ffd060','#aadfea','#01588d'],
-    solar:['#fb5368','#ffd481','#ffc8ad','#ac183b']
+    ocean:['#1464ff','#51aeff','#e6f0ff','#0c54d9','0deg'],
+    glacier:['#007f8d','#2ad0cd','#dcf7f6','#006778','-43deg'],
+    solar:['#c84916','#ff9850','#fff1e4','#a63609','161deg']
   };
   const read=k=>{try{return localStorage.getItem(k)}catch{return null}};
   let tone=read('rippleTone');
-  if(!Object.hasOwn(palettes,tone))tone='citrus';
+  if(!Object.hasOwn(palettes,tone))tone='ocean';
   function theme(name,persist=false){
     tone=name;
-    const [accent,sun,mint,emphasis]=palettes[name];
-    root.style.setProperty('--punch',accent);
-    root.style.setProperty('--sun',sun);
-    root.style.setProperty('--mint',mint);
-    root.style.setProperty('--emphasis',emphasis);
+    const [accent,light,pale,deep,rotation]=palettes[name];
+    Object.entries({accent,light,pale,deep,rotation}).forEach(([token,value])=>root.style.setProperty('--'+token,value));
     all('[data-tone]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.tone===name));
     if(persist)try{localStorage.setItem('rippleTone',name)}catch{}
     document.dispatchEvent(new Event('palette'));
@@ -64,7 +61,7 @@
   }
   function stops(ctx,x,y,x2,y2){
     const [a]=palettes[tone],g=ctx.createLinearGradient(x,y,x2,y2);
-    ['#163a31',a,'#133b30',a,'#163a31'].forEach((color,i)=>g.addColorStop(i/4,color));
+    [palettes[tone][1],a,palettes[tone][3],a,palettes[tone][1]].forEach((color,i)=>g.addColorStop(i/4,color));
     return g;
   }
   const {sin,cos}=Math;
@@ -110,7 +107,7 @@
   const reset=$('#clear-site');
   if(reset)reset.onclick=()=>{
     try{localStorage.removeItem('rippleTone')}catch{}
-    theme('citrus');window.rippleUI.clearSound();
+    theme('ocean');window.rippleUI.clearSound();
     $('#reset-status').textContent='Default colours restored. Interface sounds are off.';
   };
 })();

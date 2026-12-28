@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#faf6e8">
+  <meta name="theme-color" content="#f7faff">
   <title>Ripple — Give your voice a cursor</title>
   <meta name="description" content="Ripple is a voice assistant for Windows with a pointer of its own. Try a simulated desktop, see the commands and watch the launch film.">
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
   <link rel="stylesheet" href="assets/style.css">
-  <link rel="stylesheet" href="assets/printshop.css">
+  <link rel="stylesheet" href="assets/interface.css">
   <script defer src="release.js"></script>
   <script defer src="assets/site.js"></script>
-  <script defer src="assets/computer.js"></script>
+  <script defer src="assets/scene.js"></script>
   <script defer src="assets/home.js"></script>
   <script defer src="assets/interactions.js"></script>
 </head>
@@ -22,20 +22,20 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div class="pitch">
-          <div class="eyebrow intro"><span data-icon="win"></span><span data-release-note="Available on Windows">Coming soon to Windows</span></div>
-          <h1><span class="line">Give your</span> <span class="line">voice a</span> <span class="line end"><em>cursor.</em><svg aria-hidden="true" viewBox="0 0 410 39" preserveAspectRatio="none"><path pathLength="1" d="M7 26Q182 -1 401 13Q215 13 109 30"/></svg></span></h1>
-          <p class="lede">Open apps, click, and type with your voice. Ripple uses its own pointer, so yours stays put.</p>
+          <div class="eyebrow intro"><i></i><span data-release-note="Available on Windows">Coming soon to Windows</span></div>
+          <h1><span class="line">Give your voice</span> <span class="line end">a <em>cursor.</em></span></h1>
+          <p class="lede">Open apps, click, and type with your voice. Ripple has its own pointer, so yours stays put.</p>
           <div class="cta-row">
-            <a class="btn primary" href="playground.html">Try the demo <span data-icon="up"></span></a>
-            <button class="watch" type="button" data-film><span class="play-circle" data-icon="play"></span>Watch film</button>
+            <a class="btn primary" href="playground.html">Try the demo <span data-icon="right"></span></a>
+            <button class="watch" type="button" data-film><span class="play-circle" data-icon="play"></span>Watch film <small>0:32</small></button>
           </div>
         </div>
         <div class="art"></div>
       </div>
+      <div class="wrap examples" role="group" aria-label="Preview a voice command"></div>
     </section>
-    <div class="ticker" aria-hidden="true"></div>
     <section class="story wrap" id="how">
-      <div class="story-label" data-reveal><p class="eyebrow"><span data-icon="sound"></span>How Ripple works</p><h2>From words <br>to <em>action.</em></h2></div>
+      <div class="story-label" data-reveal><p class="eyebrow"><span data-icon="sound"></span>How Ripple works</p><h2>From words to <em>action.</em></h2></div>
       <div class="choreo">
         <div class="snapshots" aria-hidden="true">
           <div class="snapshot"><div class="desk-preview"></div><div class="step-meter"><i></i><i></i><i></i></div></div>
@@ -48,18 +48,18 @@
       </div>
     </section>
     <section class="features"><div class="wrap">
-      <div class="feature-title" data-reveal><h2>Works <em>your way.</em></h2><a class="btn outline" href="commands.html">All commands <span data-icon="right"></span></a></div>
+      <div class="feature-title" data-reveal><h2>Made for <em>your desktop.</em></h2><a class="btn outline" href="commands.html">All commands <span data-icon="right"></span></a></div>
       <div class="tiles">
-        <a data-reveal class="tile mint" href="commands.html?filter=Hinglish">
+        <a data-reveal class="tile bilingual" href="commands.html?filter=Hinglish">
           <div class="tile-visual speech"><span>Open YouTube</span><span>YouTube kholo</span></div>
           <h3>Mix languages. <span data-icon="up"></span></h3><p>Speak in English or add local Whisper for Hindi and Hinglish.</p>
         </a>
-        <a data-reveal class="tile peach" href="faq.html#keyboard">
+        <a data-reveal class="tile typing" href="faq.html#keyboard">
           <div class="tile-visual keys"><b>Ctrl</b><b>Alt</b><b>R</b></div>
           <h3>Go quiet. <span data-icon="up"></span></h3><p>Switch to the text bar with a shortcut. Your microphone takes a break.</p>
         </a>
-        <a data-reveal class="tile butter" href="faq.html#privacy">
-          <div class="tile-visual safe"><span data-icon="shield"></span><i data-icon="spark"></i><i data-icon="spark"></i></div>
+        <a data-reveal class="tile local" href="faq.html#privacy">
+          <div class="tile-visual safe"><span data-icon="shield"></span></div>
           <h3>Keep it local. <span data-icon="up"></span></h3><p>Offline English recognition runs on your PC. Online transcription is optional.</p>
         </a>
       </div>
@@ -77,9 +77,9 @@
           </div>
           <div class="knobs">
             <div class="palette" role="group" aria-label="Site colours">
-              <button data-tone="citrus" aria-label="Tangerine" title="Tangerine"></button>
-              <button data-tone="glacier" aria-label="Marine" title="Marine"></button>
-              <button data-tone="solar" aria-label="Cherry" title="Cherry"></button>
+              <button data-tone="ocean" aria-label="Ocean" title="Ocean"></button>
+              <button data-tone="glacier" aria-label="Glacier" title="Glacier"></button>
+              <button data-tone="solar" aria-label="Ember" title="Ember"></button>
             </div>
             <label>Height<input id="amplitude" type="range" min="10" max="95" value="67"><output for="amplitude">67%</output></label>
             <label>Frequency<input id="frequency" type="range" min="30" max="200" value="90"><output for="frequency">90%</output></label>
