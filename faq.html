@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ff">
+  <title>Frequently asked questions · Ripple</title>
+  <meta name="description" content="Get answers about Windows compatibility, offline voice recognition, Hinglish, controls and privacy.">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="release.js"></script>
+  <script defer src="assets/site.js"></script>
+  <script defer src="assets/faq.js"></script>
+</head>
+<body data-page="faq" id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast"></header>
+  <main id="main">
+    <section class="guide page-pad wrap">
+      <div class="page-title"><p class="eyebrow"><span data-icon="sparkle"></span>Frequently asked questions</p>
+        <h1>Good to <em>know.</em></h1></div>
+      <div class="answers">
+        <nav class="sidebar" aria-label="Question topics"><a href="#basics">The basics<span data-icon="down"></span></a><a href="#voice">Voice & text<span data-icon="down"></span></a><a href="#control">Pointer & control<span data-icon="down"></span></a><a href="#privacy">Privacy & setup<span data-icon="down"></span></a></nav>
+        <div class="questions">
+          <section id="basics"><h2>The basics</h2>
+          <details open><summary>What is Ripple?<span data-icon="plus"></span></summary><div class="answer">Ripple is a voice assistant for Windows. Its floating orb listens for commands, and its own black pointer moves to supported buttons and text fields. Your mouse stays where you left it.</div></details>
+          <details data-launch-faq><summary>Can I try it before launch?<span data-icon="plus"></span></summary><div class="answer">Yes. The <a href="playground.html">playground</a> shows four example commands in a simulated desktop. It runs in the browser and doesn’t need a microphone. Check the <a href="download.html">download page</a> for the Windows release.</div></details>
+          <details><summary>Which devices are supported?<span data-icon="plus"></span></summary><div class="answer">The desktop app needs 64-bit Windows and .NET Framework 4.8. You can explore this website and the playground on a phone, Mac, or other computer.</div></details>
+          <details><summary>Do I need a subscription or API key?<span data-icon="plus"></span></summary><div class="answer">Basic voice commands use the included offline English recognizer. They don’t require an account, API key, or paid plan. Optional online transcription needs your own Groq API key.</div></details>
+          </section>
+          <section id="voice"><h2>Voice & text</h2>
+          <details><summary>Can I speak in Hindi or Hinglish?<span data-icon="plus"></span></summary><div class="answer">Yes. Right-click the orb, open <b>Transcription</b>, and choose <b>Set up local Whisper</b>. The first setup downloads about 200 MB. Select <b>Auto / Hinglish</b> and try “YouTube kholo.” <a href="commands.html?filter=Hinglish">See more examples</a>.</div></details>
+          <details id="keyboard"><summary>Can I type instead of speaking?<span data-icon="plus"></span></summary><div class="answer">Click the orb or use <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>R</kbd> to open the text bar and release the microphone. Use <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Space</kbd> to resume listening.</div></details>
+          <details><summary>What if Ripple mishears me?<span data-icon="plus"></span></summary><div class="answer">Enable <b>Review every transcript</b> under Transcription. You can then edit the words before a command runs. For longer requests, enable <b>Allow longer pauses</b>.</div></details>
+          </section>
+          <section id="control"><h2>Pointer & control</h2>
+          <details><summary>Why does Ripple ask for approval?<span data-icon="plus"></span></summary><div class="answer">Ripple shows the target and asks for a click before sensitive actions such as typing, using shortcuts or running a search. Review the details, then choose <b>Allow once</b> or <b>Cancel</b>. Saying “yes” won’t approve it.</div></details>
+          <details><summary>Can it click any button?<span data-icon="plus"></span></summary><div class="answer">Ripple works with controls that the active app makes available to Windows. Some games, custom interfaces, permission prompts and administrator windows may refuse a click. Start with “Point to Search” to check the target.</div></details>
+          <details><summary>How do I stop a task?<span data-icon="plus"></span></summary><div class="answer">Say “stop” or press <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>X</kbd>. This cancels an active task. Completed actions stay in place.</div></details>
+          </section>
+          <section id="privacy"><h2>Privacy & setup</h2>
+          <details><summary>Where does my voice go?<span data-icon="plus"></span></summary><div class="answer">Offline English and local Whisper process microphone audio on your PC. If you choose the optional online mode, speech clips go to Groq for transcription. A web search also sends the approved search terms to your browser’s search provider.</div></details>
+          <details><summary>Can Ripple see my screen?<span data-icon="plus"></span></summary><div class="answer">Screen help is optional. When you enable it for a task, Ripple can capture the entire display containing the active window. The local vision model processes the image in memory. Hide sensitive information first.</div></details>
+          <details><summary>Do I need to install AI models?<span data-icon="plus"></span></summary><div class="answer">Basic actions like opening Calculator work without additional models. For local answers and screen help, the desktop build uses separately installed Ollama text and vision models. Allow about 11 GB of storage if you install both.</div></details>
+          </section>
+        </div>
+      </div>
+    </section>
+    <section class="get-band"><div class="wrap" data-reveal>
+      <p class="eyebrow"><span data-icon="win"></span><span data-release-note="Available for Windows">Coming soon to Windows</span></p>
+      <h2>Ready to <em>Ripple?</em></h2>
+      <a class="btn dark" href="download.html">Get Ripple <span data-icon="up"></span></a>
+    </div></section>
+  </main>
+  <footer></footer>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ff">
+  <title>Playground · Ripple</title>
+  <meta name="description" content="Try Ripple on a simulated desktop. Open a calculator, type a note, find a field or scroll without using a microphone.">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="release.js"></script>
+  <script defer src="assets/site.js"></script>
+  <script defer src="assets/playground.js"></script>
+</head>
+<body data-page="playground" id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast"></header>
+  <main id="main">
+    <section class="lab page-pad">
+      <div class="wrap">
+        <div class="lab-head">
+          <h1>Play<em>ground.</em></h1>
+          <p>Pick a voice command to see it run on a simulated desktop. Your mic stays off.</p>
+        </div>
+        <div class="play-area">
+          <div class="panel">
+            <div class="eyebrow"><span data-icon="sound"></span> Pick a command</div>
+            <div class="choices" aria-label="Example commands">
+              <button data-demo="note"><span data-icon="note"></span><span>Open Notepad and type Make waves.</span></button>
+              <button data-demo="calculator"><span data-icon="plus"></span><span>Open Calculator</span></button>
+              <button data-demo="point"><span data-icon="cursor"></span><span>Point to Search</span></button>
+              <button data-demo="scroll"><span data-icon="down"></span><span>Scroll down</span></button>
+            </div>
+            <a class="text-link" href="commands.html">See all commands <span data-icon="up"></span></a>
+          </div>
+          <div class="sim">
+            <div class="desk" aria-label="Virtual desktop">
+              <div class="desktop-wall"></div>
+              <div class="app-layer"></div>
+              <div class="toolbar"><span data-icon="win"></span><span data-icon="search"></span><span data-icon="folder"></span><span data-icon="note"></span><span data-icon="plus"></span></div>
+              <div class="sim-pointer" aria-hidden="true"></div>
+              <div class="approval" hidden><strong>Type “Make waves.”?</strong>
+                <div><button type="button" data-cancel>Cancel</button><button type="button" data-approve>Allow once</button></div>
+              </div>
+            </div>
+            <div class="controls"><div class="feed"><img src="assets/mark.svg" width="27" alt=""><span class="result" role="status" aria-live="polite"></span></div>
+              <button type="button" class="again" aria-label="Replay command" title="Replay command" data-icon="repeat"></button>
+              <button type="button" class="reset" aria-label="Reset desktop" title="Reset desktop" data-icon="close"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="get-band"><div class="wrap" data-reveal>
+      <p class="eyebrow"><span data-icon="win"></span><span data-release-note="Available for Windows">Coming soon to Windows</span></p>
+      <h2>Ready to <em>Ripple?</em></h2>
+      <a class="btn dark" href="download.html">Get Ripple <span data-icon="up"></span></a>
+    </div></section>
+  </main>
+  <footer></footer>
+</body>
+</html>

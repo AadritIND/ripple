@@ -1,0 +1,10 @@
+# Local files
+.DS_Store
+Thumbs.db
+.env
+.env.*
+apikey.txt
+*.log
+node_modules/
+.vscode/
+.vercel

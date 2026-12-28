@@ -1,0 +1,79 @@
+(() => {
+  const {icon}=window.rippleUI;
+  const data=[
+    ['Typing','Open Notepad and type Make waves.','Opens a blank note and asks you to approve the text.','note'],
+    ['Apps','Open Calculator','Launches Windows Calculator.','calculator'],
+    ['Pointer','Point to Search','Locates the search field without clicking it.','point'],
+    ['Pointer','Scroll down','Moves down the scrollable area in the active window.','scroll'],
+    ['Hinglish','YouTube kholo','Opens YouTube in your default browser.'],
+    ['Shortcuts','Select all','Selects the contents of the focused area after approval.'],
+    ['Typing','Type Meeting at five','Asks to insert a line at the current caret.'],
+    ['Pointer','Click File','Finds the File button and asks before clicking.'],
+    ['Apps','Open downloads','Opens your Downloads folder in File Explorer.'],
+    ['Hinglish','Search mein wave optics likho','Finds Search and asks to type “wave optics” there.'],
+    ['Shortcuts','New tab','Requests permission to open a new browser tab.'],
+    ['Apps','Open Paint','Opens the Windows drawing app.'],
+    ['Hinglish','Google pe Delhi weather search karo','Asks to search Google for the weather in Delhi.'],
+    ['Typing','Switch to text mode','Opens the text bar and releases your microphone.'],
+    ['Pointer','Scroll up','Moves toward the top of the active window.'],
+    ['Shortcuts','Copy','Requests permission to copy your selection.'],
+    ['Shortcuts','Paste','Asks before pasting into the active window.'],
+    ['Apps','Open YouTube and search for wave optics','Shows video search results in your browser after approval.'],
+    ['Hinglish','Neeche karo','Scrolls down in the active window.'],
+    ['Typing','Click the text box and type Hello','Targets a single editable field. Check the field before approving.'],
+    ['Shortcuts','Press Tab','Asks to move keyboard focus to the next control.'],
+    ['Hinglish','Notepad kholo aur likho Namaste','Opens Notepad and asks to enter “Namaste”.'],
+    ['Apps','Open settings','Opens Windows Settings.'],
+    ['Pointer','Stop','Cancels an active job. Completed actions stay in place.']
+  ];
+  const $=s=>document.querySelector(s);
+  const tags={All:'sparkle',Apps:'win',Pointer:'cursor',Typing:'type',Shortcuts:'copy',Hinglish:'mic'};
+  const param=new URLSearchParams(location.search).get('filter');
+  let current=Object.hasOwn(tags,param)?param:'All';
+  const search=$('#search'),grid=$('.command-grid');
+  let timer;
+  async function copyPhrase(text,button){
+    try {
+      if(!navigator.clipboard)throw Error();
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const a=document.createElement('textarea');
+      a.value=text;a.style.position='fixed';a.style.opacity=0;
+      document.body.append(a);a.select();
+      const success=document.execCommand('copy');a.remove();button.focus();
+      if(!success){window.prompt('Copy this command',text);return;}
+    }
+    button.innerHTML=icon('check');
+    setTimeout(()=>button.innerHTML=icon('copy'),1350);
+    const toast=$('.toast');toast.textContent='Command copied';toast.classList.add('show');
+    clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove('show'),1500);
+  }
+  for(const name of Object.keys(tags)){
+    const button=document.createElement('button');button.type='button';button.textContent=name;
+    button.onclick=()=>{current=name;paint()};
+    $('.filters').append(button);
+  }
+  function paint(){
+    const query=search.value.trim().toLowerCase();
+    const filtered=data.filter(row=>(current==='All'||row[0]===current)&&row.slice(0,3).join(' ').toLowerCase().includes(query));
+    [...$('.filters').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===current));
+    $('.no-results').hidden=!!filtered.length;
+    $('.count').textContent=filtered.length+' command'+(filtered.length===1?'':'s')+(current==='Hinglish'?' · For voice, set up local Whisper first.':'');
+    grid.replaceChildren();
+    filtered.forEach(([group,phrase,desc,demo],i)=>{
+      const card=document.createElement('article');card.className='command';
+      card.style.setProperty('--i',Math.min(i,8));card.dataset.group=group;
+      card.innerHTML=`<div><span class="tag">${icon(tags[group])} ${group}</span><button type="button" aria-label="Copy command" title="Copy command">${icon('copy')}</button></div>
+        <h3></h3><p></p>${demo?'<a class="text-link" href="playground.html?demo='+demo+'">Try it '+icon('up')+'</a>':''}`;
+      card.querySelector('h3').textContent=phrase;card.querySelector('p').textContent=desc;
+      const button=card.querySelector('button');
+      button.setAttribute('aria-label','Copy '+phrase);
+      button.onclick=()=>copyPhrase(phrase,button);
+      grid.append(card);
+    });
+  }
+  $('.no-results button').onclick=()=>{search.value='';current='All';paint();search.focus()};
+  document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==search){e.preventDefault();search.focus()}});
+  search.addEventListener('input',paint);
+  paint();
+})();
