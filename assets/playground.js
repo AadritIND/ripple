@@ -11,7 +11,7 @@
   function track(task){
     if(task)completed.add(task);
     $('.practice-meter span').style.width=(completed.size/tasks.length*100)+'%';
-    $('.tasks-count').textContent=completed.size===tasks.length?'All four complete. Ready for your own desktop?':completed.size+' of '+tasks.length+' complete. Pick a task to try it.';
+    $('.tasks-count').textContent=completed.size===tasks.length?'4/4. You understood the assignment.':completed.size+' of '+tasks.length+' complete. Pick your next quest.';
     for(const button of tasks){
       const done=completed.has(button.dataset.task);
       button.classList.toggle('complete',done);
@@ -93,7 +93,7 @@
     set(43,80);
     await delay(420);if(index!==token)return;
     if(id==='calculator'){
-      runCalc();set(76,42);output.textContent='Calculator is open. Try the keys.';fx(true);return;
+      runCalc();set(76,42);output.textContent='Quick maths. Try 7 × 8.';fx(true);return;
     }
     if(id==='note'){
       drawWindow('Notepad','pad','<div class="paper-text"><span></span><i></i></div>');
@@ -106,13 +106,13 @@
     if(id==='point'){
       drawWindow('File Explorer','files',`<div class="files-tools"><span>Home　 /　 Documents</span><b>${icon('search')} Search</b></div><div class="folders">${['Design','School','Photos'].map(k=>'<div>'+icon('folder')+k+'</div>').join('')}</div>`);
       set(70,32);await delay(690);if(index!==token)return;
-      $('.files-tools b').classList.add('pointed');track('point');output.textContent='Search located. No click needed.';fx();return;
+      $('.files-tools b').classList.add('pointed');track('point');output.textContent='Found Search. Zero clicks.';fx();return;
     }
     drawWindow('Reading list','reader',`<div class="reader-feed">${['The night sky','City sounds','Sea of light','Make waves.','Life on Mars','A trip to the moon'].map((text,i)=>'<div><i>'+icon(['spark','sound','sparkle','cursor','folder','mic'][i])+'</i><div>'+text+'<small>Chapter 0'+(i+1)+'</small></div></div>').join('')}</div>`);
     set(55,50);await delay(760);if(index!==token)return;
     $('.reader-feed').classList.add('moved');output.textContent='Scrolling the reading list…';fx(true);
     await delay(1150);if(index!==token)return;
-    track('scroll');output.textContent='Scrolled down three chapters.';
+    track('scroll');output.textContent='Three chapters down.';
   }
   $('[data-approve]').onclick=async()=>{
     if(!waiting)return;
@@ -124,7 +124,7 @@
       await delay(Math.min(78,2200/note.length));if(index!==token)return;
       $('.paper-text span').textContent+=c;
     }
-    track('note');output.textContent='Done. Your note is ready.';fx();
+    track('note');output.textContent='Typed it. Over to you.';fx();
   };
   $('[data-cancel]').onclick=()=>{
     if(!waiting)return;waiting=false;confirm.hidden=true;set(71,59);

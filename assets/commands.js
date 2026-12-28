@@ -2,17 +2,17 @@
   const {icon}=window.rippleUI;
   const data=[
     ['Typing','Open Notepad and type Make waves.','Opens a blank note and asks you to approve the text.','note'],
-    ['Apps','Open Calculator','Launches Windows Calculator.','calculator'],
+    ['Apps','Open Calculator','Opens Calculator for the maths you could totally do in your head.','calculator'],
     ['Pointer','Point to Search','Locates the search field without clicking it.','point'],
     ['Pointer','Scroll down','Moves down the scrollable area in the active window.','scroll'],
     ['Hinglish','YouTube kholo','Opens YouTube in your default browser.'],
     ['Shortcuts','Select all','Selects the contents of the focused area after approval.'],
-    ['Typing','Type Meeting at five','Asks to insert a line at the current caret.'],
+    ['Typing','Type Meeting at five','Asks before typing where your cursor is.'],
     ['Pointer','Click File','Finds the File button and asks before clicking.'],
-    ['Apps','Open downloads','Opens your Downloads folder in File Explorer.'],
+    ['Apps','Open downloads','Opens Downloads for that file you saved five seconds ago and already lost.'],
     ['Hinglish','Search mein wave optics likho','Finds Search and asks to type “wave optics” there.'],
-    ['Shortcuts','New tab','Requests permission to open a new browser tab.'],
-    ['Apps','Open Paint','Opens the Windows drawing app.'],
+    ['Shortcuts','New tab','Already on tab 47? Ripple asks before opening another.'],
+    ['Apps','Open Paint','Opens Paint for when the group chat needs a diagram.'],
     ['Hinglish','Google pe Delhi weather search karo','Asks to search Google for the weather in Delhi.'],
     ['Typing','Switch to text mode','Opens the text bar and releases your microphone.'],
     ['Pointer','Scroll up','Moves toward the top of the active window.'],
@@ -51,7 +51,7 @@
     }
     button.innerHTML=icon('check');
     setTimeout(()=>button.innerHTML=icon('copy'),1350);
-    const toast=$('.toast');toast.textContent='Command copied';toast.classList.add('show');
+    const toast=$('.toast');toast.textContent='Copied. All yours.';toast.classList.add('show');
     clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove('show'),1500);
   }
   for(const name of Object.keys(tags)){
@@ -84,7 +84,7 @@
     note:['Note text','Make waves.','Open Notepad and type ','Notepad kholo aur likho '],
     search:['Search terms','Delhi weather','Search Google for ','Google pe '],
     video:['Video topic','wave optics','Search YouTube for ','YouTube pe '],
-    type:['Text to insert','See you at six','Type ','Likho ']
+    type:['Text to insert','Send the playlist','Type ','Likho ']
   };
   const detail=$('#detail');
   function build(){
