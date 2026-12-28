@@ -42,10 +42,10 @@ The public contact is `aadritind@gmail.com` in both pages and `faq.html`. The si
 - `commands.html` and `assets/commands.js` contain the searchable examples and English/Hinglish command builder.
 - `faq.html` and `assets/faq.js` handle the searchable guide and keyboard shortcut previews.
 - `download.html` contains the release status, setup planner and installation steps.
-- `assets/interactions.js` draws the particle fields and waveform, saves colour preferences, estimates setup sizes and powers the legal page controls.
+- `assets/interactions.js` draws the interactive waveform, saves colour preferences, estimates setup sizes and powers the legal page controls.
 - `assets/site.js` contains shared navigation, sound controls, release handling, and footer.
-- `assets/style.css` defines the base layout. `assets/night.css` adds the dark theme, responsive controls, scroll effects and print styles. Both support reduced motion.
-- `assets/orb.js` renders the interactive character in WebGL, with a CSS fallback.
+- `assets/style.css` defines the base layout. `assets/printshop.css` adds the illustrated theme, responsive controls, scroll effects and print styles. Both support reduced motion.
+- `assets/computer.js` draws the animated desktop, tracks the pointer and cycles through sample commands on the screen. `assets/box.js` runs the illustrated software box and floppy disks on the download page.
 - `assets/fonts/OFL.txt` accompanies the Rubik font files.
 
 All page paths are relative, so the site can also live under a repository subdirectory. Interface sounds start off. The film has its own audio controls.

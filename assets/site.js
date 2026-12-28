@@ -42,7 +42,7 @@
   const release=window.RIPPLE_RELEASE||{};
   const releasePath=String(release.url||'').trim();
   const ready=/^(?:https:\/\/[^/\s]+\/[^\s]+|(?:\.\/)?(?:[a-zA-Z0-9_-]+\/)*[\w.-]+\.(?:zip|exe|msi))$/i.test(releasePath);
-  const waves='<span class="bars" aria-hidden="true">'+[8,16,25,14,23,11,18,7].map((h,i)=>'<i style="--i:'+i+';--h:'+h+'px"></i>').join('')+'</span>';
+  const waves='<span class="bars" aria-hidden="true">'+[8,16,25,14,23,11,18,7].map((h,i)=>'<i style="--i:'+i+';--h:'+h*4+'%"></i>').join('')+'</span>';
   window.rippleUI={icon,waves,ready,reduced};
   $('.mast').innerHTML=`<div class="wrap mast-inner">${brand}
     <nav id="nav" aria-label="Main">${links.map(route).join('')}<a class="mobile-get" href="download.html">Get Ripple ${icon('download')}</a></nav>
@@ -90,50 +90,9 @@
   window.rippleUI.fx=clickFx;
   const arrow=id=>`<svg viewBox="0 0 104 104" class="mouse" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2=".54" y2="1"><stop stop-color="#454555"/><stop offset=".55" stop-color="#181822"/><stop offset="1" stop-color="#090911"/></linearGradient></defs><path d="M6 17Q1 2 17 7L91 36Q104 41 91 48L62 62 48 92Q41 105 35 91Z" fill="url(#${id})" stroke="#fff" stroke-width="6"/></svg>`;
   window.rippleUI.arrow=arrow;
-  function art(el){
-    el.innerHTML=`
-     <div class="halo" aria-hidden="true"></div><div class="pool" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-     <div class="orbitals" aria-hidden="true">
-       <span class="decor blackstar">${icon('spark')}${icon('spark')}</span>
-       <span class="decor ice-crystal">${icon('spark')}</span>
-       <span class="decor dot-a"></span><span class="decor dot-b"></span>
-       <span class="decor key mic-key"><i>${icon('mic')}</i></span>
-       <span class="decor key letter-key"><i>${icon('type')}</i></span>
-       <span class="decor key jump-key"><i><svg viewBox="0 0 40 40"><path d="M33 8v15H7m10-10L7 23l10 10" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/></svg></i></span>
-     </div>
-     <button type="button" class="orb" aria-label="Animate Ripple and try a new example" title="Tap Ripple">
-        <span class="fallback"><i></i></span><canvas aria-hidden="true"></canvas>
-     </button>
-     <div class="decor hero-pointer" aria-hidden="true">${arrow('hero-arrow')}<span>Ripple</span></div>
-     <button type="button" class="say" aria-label="Cycle through voice command examples">${waves}<span class="phrase" aria-live="polite">Open Notepad</span></button>
-    `;
-    const sky=document.createElement('canvas');
-    sky.className='sky';sky.setAttribute('aria-hidden','true');
-    el.closest('.hero').prepend(sky);
-    const orb=el.querySelector('.orb'),say=el.querySelector('.say'),phrase=el.querySelector('.phrase');
-    const samples=['Open Notepad','Type hello!','Scroll down','YouTube kholo','Point to Search','Open Calculator'];
-    let n=0;
-    function play(){
-      n=(n+1)%samples.length;phrase.textContent=samples[n];el.dispatchEvent(new Event("pulse"));
-      if(!reduced.matches){
-        say.animate([{transform:'scale(.86) rotate(-5deg)'},{transform:'scale(1.08) rotate(3deg)',offset:.55},{transform:'none'}],{duration:530,easing:'ease-out'});
-        el.querySelectorAll('.decor').forEach((s,i)=>{const a=i%2?1:-1;s.animate([{scale:1},{scale:1.22,rotate:22*a+'deg'},{scale:1}],{duration:650,easing:'ease-out'})});
-      }
-    }
-    say.onclick=()=>orb.click();orb.addEventListener('click',play);
-    const area=el.closest('section')||el;
-    area.addEventListener('pointermove',e=>{
-      if(reduced.matches||e.pointerType==='touch')return;
-      const r=el.getBoundingClientRect();
-      el.style.setProperty('--mx',(e.clientX-r.left-r.width*.5)/r.width+'');
-      el.style.setProperty('--my',(e.clientY-r.top-r.height*.5)/r.height+'');
-    });
-    area.addEventListener('pointerleave',()=>{el.style.setProperty('--mx',0);el.style.setProperty('--my',0)});
-  }
-  $$('.art').forEach(art);
   $$('.ticker').forEach(el=>{
     const text=['Open Calculator','Scroll down','Type hello','YouTube kholo','Click Search','Open Paint','Copy','Paste'];
-    el.innerHTML='<div class="track">'+Array(2).fill('<div>'+text.map((q,i)=>'<span>'+q+'</span>'+icon(['sparkle','spark','sound','cursor'][i%4])).join('')+'</div>').join('')+'</div>';
+    el.innerHTML='<div class="track">'+Array(2).fill('<div>'+text.map((q,i)=>'<span>'+q+'</span>'+icon('sparkle')).join('')+'</div>').join('')+'</div>';
   });
   $$('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
   $$('[data-release-note]').forEach(el=>{if(ready)el.textContent=el.dataset.releaseNote});

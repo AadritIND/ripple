@@ -1,24 +1,24 @@
-// Particle fields use local pointer input only. Pause as soon as a scene leaves view.
+// The waveform uses local pointer input only and pauses when it leaves view.
 (() => {
   const $=(s,root=document)=>root.querySelector(s);
   const all=(s,root=document)=>Array.from(root.querySelectorAll(s));
   const {reduced,icon}=window.rippleUI;
   const root=document.documentElement;
   const palettes={
-    iris:['#aa92ff','#62cfff','#68fce5',0],
-    glacier:['#68dffc','#66ffa4','#729fff',-51],
-    solar:['#ff9ca9','#ffbf74','#ff77dc',118]
+    citrus:['#fa572d','#ffcf4e','#a6e0bb','#be3818'],
+    glacier:['#55a7e2','#ffd060','#aadfea','#01588d'],
+    solar:['#fb5368','#ffd481','#ffc8ad','#ac183b']
   };
   const read=k=>{try{return localStorage.getItem(k)}catch{return null}};
   let tone=read('rippleTone');
-  if(!Object.hasOwn(palettes,tone))tone='iris';
+  if(!Object.hasOwn(palettes,tone))tone='citrus';
   function theme(name,persist=false){
     tone=name;
-    const [a,b,c,hue]=palettes[name];
-    root.style.setProperty('--accent',a);
-    root.style.setProperty('--mid',b);
-    root.style.setProperty('--end',c);
-    root.style.setProperty('--rotation',hue+'deg');
+    const [accent,sun,mint,emphasis]=palettes[name];
+    root.style.setProperty('--punch',accent);
+    root.style.setProperty('--sun',sun);
+    root.style.setProperty('--mint',mint);
+    root.style.setProperty('--emphasis',emphasis);
     all('[data-tone]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.tone===name));
     if(persist)try{localStorage.setItem('rippleTone',name)}catch{}
     document.dispatchEvent(new Event('palette'));
@@ -35,7 +35,7 @@
   new ResizeObserver(reportProgress).observe(document.body);
   function renderer(canvas,paint,paused=()=>false){
     const ctx=canvas.getContext('2d');
-    if(!ctx)return;
+    if(!ctx)return ()=>{};
     let visible=false,raf=0,last=0,t=0,width,height;
     function request(){
       if(!raf&&visible&&!document.hidden)raf=requestAnimationFrame(update);
@@ -62,84 +62,12 @@
     document.addEventListener('palette',request);reduced.addEventListener('change',request);
     return request;
   }
-  const tau=2*Math.PI,{cos,sin}=Math;
-  const random=i=>{const r=sin(128.53*i+27.28)*83523;return r-Math.floor(r)};
   function stops(ctx,x,y,x2,y2){
-    const [a,b,c]=palettes[tone],g=ctx.createLinearGradient(x,y,x2,y2);
-    [a,b,c,b,a].forEach((color,i)=>g.addColorStop(i/4,color));
+    const [a]=palettes[tone],g=ctx.createLinearGradient(x,y,x2,y2);
+    ['#163a31',a,'#133b30',a,'#163a31'].forEach((color,i)=>g.addColorStop(i/4,color));
     return g;
   }
-  const sky=$('.sky');
-  if(sky){
-    const hero=$('.hero'),art=$('.art');
-    let mx=0,my=0,x=0,y=0,pulse=-4,now=0;
-    art.addEventListener('pulse',()=>{pulse=now});
-    hero.addEventListener('pointermove',e=>{
-      if(reduced.matches)return;
-      const bounds=hero.getBoundingClientRect();
-      mx=e.clientX/bounds.width-.5;my=(e.clientY-bounds.top)/bounds.height-.5;
-    },{passive:true});
-    let bx=0,by=0,size=0;
-    function track(){
-      const r=art.getBoundingClientRect(),p=hero.getBoundingClientRect();
-      size=r.width;bx=r.left-p.left+size*.515;
-      by=r.top-p.top+r.height*.43;
-    }
-    new ResizeObserver(track).observe(art);
-    document.fonts.ready.then(track);
-    addEventListener('resize',track);
-    renderer(sky,(ctx,w,h,t)=>{
-      if(!size)return;
-      now=t;
-      const compact=w<=760,extent=compact?270:530;
-      x+=(mx-x)*.064;y+=(my-y)*.064;
-      const cy=by+(reduced.matches?0:Math.min(scrollY/innerHeight,1)*(compact?22:68));
-      const g=stops(ctx,bx-size*.69,cy,bx+size*.57,cy);
-      ctx.save();
-      for(let i=0;i<extent;i++){
-        const sx=(random(i)*w+sin(.3*t+i)*3+x*random(i)*21+w)%w, sy=(random(i+832)*h+sin(.33*t+i*5)*7+y*14+h)%h;
-        const mask=compact?Math.max(.24,(sy-h*.36)/h*1.8):.18+sx/w;
-        ctx.globalAlpha=Math.min(1,(.32+.27*cos(i+t*1.75))*mask);
-        ctx.fillStyle=i%4?'#cfbdff':'#7ce1ff';
-        const r=random(i-761)**4*1.54+.45;ctx.fillRect(sx,sy,r,r);
-      }
-      ctx.translate(bx,cy);ctx.scale(size,size);
-      // A folded light ribbon passes behind the orb.
-      ctx.globalCompositeOperation='lighter';
-      const light=ctx.createLinearGradient(-1,0,.75,0);
-      const [a,b,c]=palettes[tone];
-      [[0,a+'00'],[.18,a+'05'],[.32,a+'90'],[.62,b+'55'],[.78,c+'ba'],[1,a+'55']].forEach(([n,s])=>light.addColorStop(n,s));
-      ctx.strokeStyle=light;
-      for(let j=0;j<36;j++){
-        const v=j/35;
-        ctx.globalAlpha=.1+.31*(1-v)**3;ctx.lineWidth=(j%8===0?1.4:.73)/size;
-        ctx.beginPath();
-        for(let i=-100;i<=92;i++){
-          const xx=i*.01;
-          const yy=.085+.153*sin(xx*4.15-v*1.04+.36*sin(t*.73))+.033*cos(v*2.75+t*.75+xx*9.1)+.09*v+my*.004+y*.1;
-          ctx.lineTo(xx,yy);
-        }
-        ctx.stroke();
-      }
-      ctx.rotate(-.32+.082*sin(t*.44)+x*.12);
-      for(let i=0;i<3;i++){
-        const r=.508+i*.068,s=.195+i*.083;
-        ctx.globalAlpha=[.49,.28,.19][i];ctx.lineWidth=.92/size;ctx.strokeStyle=g;
-        ctx.setLineDash(i===1?[.004,.012]:[]);
-        ctx.lineDashOffset=-.024*t;
-        ctx.beginPath();ctx.ellipse(0,0,r,s,0,0,tau);ctx.stroke();
-        const angle=t*(.33+i*.145)+i*4.17;
-        ctx.globalAlpha=.98;ctx.fillStyle=i===0?c:a;
-        ctx.beginPath();ctx.arc(cos(angle)*r,sin(angle)*s,.0045,.0,tau);ctx.fill();
-      }
-      if(t-pulse<1.65&&!reduced.matches){
-        const u=(t-pulse)/1.65;
-        ctx.globalAlpha=(1-u)**2;ctx.lineWidth=.003;ctx.strokeStyle=c;
-        ctx.beginPath();ctx.arc(0,0,.24+.62*Math.sqrt(u),0,tau);ctx.stroke();
-      }
-      ctx.restore();
-    });
-  }
+  const {sin,cos}=Math;
   const panel=$('.wave-lab');
   if(panel){
     const canvas=$('#wave'),height=$('#amplitude'),freq=$('#frequency'),pause=$('.pause-wave');
@@ -149,7 +77,7 @@
       const amp=Number(height.value)*.01,period=Number(freq.value)*.01;
       const color=stops(ctx,0,0,w,h*.05);
       ctx.strokeStyle=ctx.fillStyle=color;
-      ctx.globalCompositeOperation='lighter';
+      ctx.globalCompositeOperation='source-over';
       const rows=w>560?49:36,cols=Math.min(256,Math.floor(w/3.7));
       for(let row=0;row<=rows;row++){
         const v=row/rows;
@@ -182,7 +110,7 @@
   const reset=$('#clear-site');
   if(reset)reset.onclick=()=>{
     try{localStorage.removeItem('rippleTone')}catch{}
-    theme('iris');window.rippleUI.clearSound();
+    theme('citrus');window.rippleUI.clearSound();
     $('#reset-status').textContent='Default colours restored. Interface sounds are off.';
   };
 })();
