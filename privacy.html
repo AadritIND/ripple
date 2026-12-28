@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080914">
+  <title>Privacy Policy · Ripple</title>
+  <meta name="description" content="What stays on your device, what can leave it, and how you control the difference.">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/night.css">
+  <script defer src="release.js"></script>
+  <script defer src="assets/site.js"></script>
+  <script defer src="assets/interactions.js"></script>
+</head>
+<body data-page="privacy" id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast"></header>
+  <main id="main" class="legal page-pad wrap">
+    <header class="legal-head">
+      <div class="eyebrow"><span data-icon="shield"></span>Updated <time datetime="2026-12-28">28 December 2026</time></div>
+      <h1>Privacy <em>Policy</em></h1>
+      <p class="lede">What stays on your device, what can leave it, and how you control the difference.</p>
+      <button class="text-link" type="button" id="print"><span data-icon="download"></span> Print or save as PDF</button>
+    </header>
+    <div class="doc-layout">
+      <nav class="contents" aria-label="On this page">
+        <h2>On this page</h2>
+        <a href="#website"><span>01</span>Visiting the website</a>
+        <a href="#demo"><span>02</span>The browser playground</a>
+        <a href="#preferences"><span>03</span>Browser preferences</a>
+        <a href="#speech"><span>04</span>Microphone and text</a>
+        <a href="#screen"><span>05</span>Screen help and actions</a>
+        <a href="#files"><span>06</span>Local storage and downloads</a>
+        <a href="#requests"><span>07</span>Questions and requests</a>
+      </nav>
+      <article class="policy">
+        <section id="website">
+          <h2><span>01</span> Visiting the website</h2>
+          <p>You can browse the site, play the film and use the playground without an account. The site serves its fonts, scripts and video with the pages. It has no advertising pixels or third-party analytics scripts.</p>
+          <p>When you visit a hosted copy, the web host receives technical details such as your IP address, browser information, requested URL and request time to deliver files and handle errors or abuse. The host’s settings determine which logs it keeps and for how long. Opening a local copy directly from disk does not require that connection.</p>
+        </section>
+        <section id="demo">
+          <h2><span>02</span> The browser playground</h2>
+          <p>Searches, custom notes, calculator inputs, practice progress and phrases you build stay in the page while you use it. The site does not send them to Ripple or use them to control your computer. The animated waves are simulated. This website does not request microphone or screen access.</p>
+          <p>Copy buttons write the selected phrase to your device’s clipboard. Your system may keep a clipboard history or sync it to other devices. Your browser may also restore fields when you return to a page. Avoid entering private information into the demos.</p>
+        </section>
+        <section id="preferences">
+          <h2><span>03</span> Browser preferences</h2>
+          <p>If you change the site’s colours or interface sounds, the site uses local storage for <code>rippleTone</code> and <code>rippleSound</code>. These preferences can remain in your browser until you clear them. The site does not need tracking cookies.</p>
+          <p>You can reset both preferences here or clear site data in your browser. This resets the website’s settings for the current origin. It does not affect the Windows app, previously copied text or any other device.</p>
+          <div class="reset-box"><button class="btn outline" type="button" id="clear-site"><span data-icon="repeat"></span> Reset site preferences</button><p role="status" id="reset-status"></p></div>
+        </section>
+        <section id="speech">
+          <h2><span>04</span> Microphone and text</h2>
+          <p>The Windows app starts in listening mode. It processes speech to turn commands into actions. Offline English and optional local Whisper process audio on your computer. The current app handles speech clips in memory without creating a recording library. Use text mode to release the microphone, or quit Ripple to stop listening.</p>
+          <p>If you explicitly enable online Groq Whisper for a session, Ripple sends speech clips to Groq for transcription using your API key. Groq’s own terms and privacy practices apply to those requests. Switch back to offline recognition to stop future uploads. That does not withdraw clips already sent.</p>
+          <p>Whatever mode you choose, keep passwords, private conversations and other people’s sensitive information out of voice commands.</p>
+        </section>
+        <section id="screen">
+          <h2><span>05</span> Screen help and actions</h2>
+          <p>For supported controls, the app can inspect the active window to find a button or field. Enabling screen help for a task lets Ripple capture the whole display containing that window. It sends the image to the local Ollama vision model on your PC. The current Ripple app handles screenshots in memory. Hide unrelated or private windows first.</p>
+          <p>Typed text, approved clicks and shortcuts can change the active app. That app may store the result. Web searches send the approved phrase through your browser to the selected search provider, and opening a website connects you to that site. These actions can use the internet even when speech recognition is offline.</p>
+        </section>
+        <section id="files">
+          <h2><span>06</span> Local storage and downloads</h2>
+          <p>The Windows app stores speech preferences and optional Whisper files under <code>%LOCALAPPDATA%\Ripple</code>. These files can remain after you quit. Installing local Whisper downloads the engine and model from GitHub and Hugging Face. Those hosts receive ordinary download requests. Ollama manages its own model files separately.</p>
+          <p>Ripple keeps recent request and response context in memory for follow-up questions. Use <b>Clear conversation</b> from the tray menu to reset that context. Quitting ends the session. Clearing it does not erase text entered in other apps, browser history or third-party records.</p>
+        </section>
+        <section id="requests">
+          <h2><span>07</span> Questions and requests</h2>
+          <p>Email <a href="mailto:aadritind@gmail.com">aadritind@gmail.com</a> to ask what information is held about you, request access, correction or deletion, or raise a privacy concern. Include enough detail to identify the interaction, without attaching credentials or private recordings. We may need to verify the request.</p>
+          <p>If you contact us, your address and message are used to respond and manage the request. Correspondence may be retained to resolve the issue or meet applicable obligations. We cannot directly clear data stored only on your PC. We will update this page and the date above if these practices change.</p>
+        </section>
+        <a class="btn outline" href="terms.html">Terms &amp; Conditions <span data-icon="right"></span></a>
+      </article>
+    </div>
+  </main>
+  <footer></footer>
+</body>
+</html>

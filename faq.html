@@ -3,14 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f5ff">
+  <meta name="theme-color" content="#080914">
   <title>Frequently asked questions · Ripple</title>
   <meta name="description" content="Get answers about Windows compatibility, offline voice recognition, Hinglish, controls and privacy.">
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
   <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/night.css">
   <script defer src="release.js"></script>
   <script defer src="assets/site.js"></script>
   <script defer src="assets/faq.js"></script>
+  <script defer src="assets/interactions.js"></script>
 </head>
 <body data-page="faq" id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -19,6 +21,8 @@
     <section class="guide page-pad wrap">
       <div class="page-title"><p class="eyebrow"><span data-icon="sparkle"></span>Frequently asked questions</p>
         <h1>Good to <em>know.</em></h1></div>
+      <div class="finder"><span data-icon="search"></span><input type="search" aria-label="Search questions and answers" placeholder="Search questions and answers" autocomplete="off" id="faq-search"></div>
+      <div class="faq-tools"><button type="button" id="expand">Expand all</button><span id="found" role="status"></span></div>
       <div class="answers">
         <nav class="sidebar" aria-label="Question topics"><a href="#basics">The basics<span data-icon="down"></span></a><a href="#voice">Voice & text<span data-icon="down"></span></a><a href="#control">Pointer & control<span data-icon="down"></span></a><a href="#privacy">Privacy & setup<span data-icon="down"></span></a></nav>
         <div class="questions">
@@ -42,10 +46,26 @@
           <details><summary>Where does my voice go?<span data-icon="plus"></span></summary><div class="answer">Offline English and local Whisper process microphone audio on your PC. If you choose the optional online mode, speech clips go to Groq for transcription. A web search also sends the approved search terms to your browser’s search provider.</div></details>
           <details><summary>Can Ripple see my screen?<span data-icon="plus"></span></summary><div class="answer">Screen help is optional. When you enable it for a task, Ripple can capture the entire display containing the active window. The local vision model processes the image in memory. Hide sensitive information first.</div></details>
           <details><summary>Do I need to install AI models?<span data-icon="plus"></span></summary><div class="answer">Basic actions like opening Calculator work without additional models. For local answers and screen help, the desktop build uses separately installed Ollama text and vision models. Allow about 11 GB of storage if you install both.</div></details>
+          <details><summary>Does the website record my voice?<span data-icon="plus"></span></summary><div class="answer">No. The browser playground runs on examples and typed notes. The moving waveform is a visual effect. See the <a href="privacy.html">Privacy Policy</a> for the desktop app’s separate microphone settings.</div></details>
+          <details><summary>Where can I read the rules for using Ripple?<span data-icon="plus"></span></summary><div class="answer">Read the <a href="terms.html">Terms &amp; Conditions</a> for details about using the demo, download availability and responsible desktop control.</div></details>
           </section>
         </div>
       </div>
     </section>
+    <section class="wrap focus-section hotkeys" id="shortcuts">
+      <div class="focus-copy" data-reveal>
+        <span class="eyebrow"><span data-icon="type"></span>Keyboard guide</span>
+        <h2>Take the <em>shortcut.</em></h2>
+        <p>Select a shortcut to preview what it does in the Windows app.</p>
+      </div>
+      <div class="glass shortcut-panel" data-reveal>
+        <div class="key-preview"><span data-icon="type"></span><div><strong>Text mode</strong><p role="status">Open the text bar and release the microphone.</p></div></div>
+        <button data-mode="type" aria-pressed="true"><span>Type a request</span><span><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>R</kbd></span></button>
+        <button data-mode="mic" aria-pressed="false"><span>Resume listening</span><span><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Space</kbd></span></button>
+        <button data-mode="close" aria-pressed="false"><span>Stop a task</span><span><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>X</kbd></span></button>
+      </div>
+    </section>
+    <section class="support wrap" data-reveal><h3>Still have a question?</h3><a href="mailto:aadritind@gmail.com" class="text-link">aadritind@gmail.com <span data-icon="up"></span></a></section>
     <section class="get-band"><div class="wrap" data-reveal>
       <p class="eyebrow"><span data-icon="win"></span><span data-release-note="Available for Windows">Coming soon to Windows</span></p>
       <h2>Ready to <em>Ripple?</em></h2>

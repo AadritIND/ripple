@@ -50,7 +50,7 @@
       <a class="btn dark compact" href="download.html">${icon('download')} Get Ripple</a>
       <button type="button" class="menu" aria-label="Open navigation" aria-controls="nav" aria-expanded="false">${icon('menu')}</button>
     </div></div>`;
-  $('footer').innerHTML=`<div class="wrap foot-top">${brand}<nav aria-label="Footer">${[...links,['download','Download']].map(route).join('')}</nav><a href="#top" class="totop" aria-label="Back to top">${icon('down')}</a></div><div class="wrap foot-bottom"><span>© ${new Date().getFullYear()} Ripple</span><span>Voice control for Windows</span></div>`;
+  $('footer').innerHTML=`<div class="wrap foot-top">${brand}<nav aria-label="Footer">${[...links,['download','Download']].map(route).join('')}</nav><a href="#top" class="totop" aria-label="Back to top">${icon('down')}</a></div><div class="wrap foot-bottom"><span>© ${new Date().getFullYear()} Ripple</span><div class="fineprint"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a></div></div>`;
   const menu=$('.menu');
   function setMenu(on){
     document.body.classList.toggle('nav-open',on);
@@ -64,6 +64,11 @@
   let enabled=false,ctx;
   try{enabled=localStorage.getItem('rippleSound')==='on'}catch{}
   const sound=$('.sound');
+  window.rippleUI.clearSound=()=>{
+    enabled=false;
+    try{localStorage.removeItem('rippleSound')}catch{}
+    paintSound();
+  };
   function paintSound(){
     sound.setAttribute('aria-pressed',enabled);
     sound.title='Turn interface sounds '+(enabled?'off':'on');
@@ -83,31 +88,33 @@
   paintSound();sound.onclick=()=>{enabled=!enabled;paintSound();try{localStorage.setItem('rippleSound',enabled?'on':'off')}catch{}};
   document.addEventListener('click',e=>{const ctl=e.composedPath().find(n=>n.matches?.('button,a,summary'));if(ctl&&!ctl.matches('.say'))clickFx(ctl.matches('.orb,.btn'))});
   window.rippleUI.fx=clickFx;
-  const arrow=`<svg viewBox="0 0 104 104" class="mouse" aria-hidden="true"><defs><linearGradient id="arrow" x1="0" y1="0" x2=".54" y2="1"><stop stop-color="#454555"/><stop offset=".55" stop-color="#181822"/><stop offset="1" stop-color="#090911"/></linearGradient></defs><path d="M6 17Q1 2 17 7L91 36Q104 41 91 48L62 62 48 92Q41 105 35 91Z" fill="url(#arrow)" stroke="#fff" stroke-width="6"/></svg>`;
+  const arrow=id=>`<svg viewBox="0 0 104 104" class="mouse" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2=".54" y2="1"><stop stop-color="#454555"/><stop offset=".55" stop-color="#181822"/><stop offset="1" stop-color="#090911"/></linearGradient></defs><path d="M6 17Q1 2 17 7L91 36Q104 41 91 48L62 62 48 92Q41 105 35 91Z" fill="url(#${id})" stroke="#fff" stroke-width="6"/></svg>`;
   window.rippleUI.arrow=arrow;
   function art(el){
     el.innerHTML=`
      <div class="halo" aria-hidden="true"></div><div class="pool" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
      <div class="orbitals" aria-hidden="true">
        <span class="decor blackstar">${icon('spark')}${icon('spark')}</span>
-       <span class="decor rays"><svg viewBox="0 0 80 80"><path d="m14 24 26 17M36 7l17 26M65 4l-2 23" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg></span>
+       <span class="decor ice-crystal">${icon('spark')}</span>
        <span class="decor dot-a"></span><span class="decor dot-b"></span>
        <span class="decor key mic-key"><i>${icon('mic')}</i></span>
-       <span class="decor tangerine"><svg viewBox="-72 -70 144 148"><defs><linearGradient id="sherbet" x2=".36" y2="1"><stop stop-color="#ff9867"/><stop offset=".48" stop-color="#ff6029"/><stop offset="1" stop-color="#ff5314"/></linearGradient></defs>
-       ${[...Array(7)].map((_,i)=>'<g transform="translate('+(.5*(6-i))+' '+(1.28*(6-i))+')" stroke="'+(i===6?'url(#sherbet)':i===5?'#ffab64':'#d1370c')+'" stroke-width="24" stroke-linecap="round">'+[0,45,90,135].map(a=>'<path d="M-52 0H52" transform="rotate('+a+')"/>').join('')+'</g>').join('')}</svg></span>
+       <span class="decor key letter-key"><i>${icon('type')}</i></span>
+       <span class="decor key jump-key"><i><svg viewBox="0 0 40 40"><path d="M33 8v15H7m10-10L7 23l10 10" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/></svg></i></span>
      </div>
      <button type="button" class="orb" aria-label="Animate Ripple and try a new example" title="Tap Ripple">
         <span class="fallback"><i></i></span><canvas aria-hidden="true"></canvas>
      </button>
-     <span class="decor butter" aria-hidden="true"><svg viewBox="0 0 120 128"><defs><linearGradient id="lemon" x1=".2" y1="0" x2=".65" y2="1"><stop stop-color="#fff898"/><stop offset=".37" stop-color="#ffe341"/><stop offset=".72" stop-color="#ffbe0d"/><stop offset="1" stop-color="#ff8902"/></linearGradient></defs><path id="shine" d="M51 12q8-21 18 0C80 42 80 42 109 51q20 8 0 18C83 78 78 83 69 109q-9 21-18 0C42 83 38 78 11 69q-21-9 0-18C38 42 42 38 51 12" fill="#ed8703" transform="translate(1 5)"/><use href="#shine" y="-5" x="-1" style="fill:url(#lemon)"/><path d="M51 12q8-21 18 0C80 42 80 42 109 51q20 8 0 18C83 78 78 83 69 109q-9 21-18 0C42 83 38 78 11 69q-21-9 0-18C38 42 42 38 51 12" fill="url(#lemon)"/><path d="M14 57Q48 48 56 14" fill="none" stroke="#fffab7" stroke-width="5" stroke-linecap="round"/></svg></span>
-     <div class="decor hero-pointer" aria-hidden="true">${arrow}<span>Ripple</span></div>
-     <button type="button" class="say" aria-label="Cycle through voice command examples">${waves}<span class="phrase">Open Notepad</span></button>
+     <div class="decor hero-pointer" aria-hidden="true">${arrow('hero-arrow')}<span>Ripple</span></div>
+     <button type="button" class="say" aria-label="Cycle through voice command examples">${waves}<span class="phrase" aria-live="polite">Open Notepad</span></button>
     `;
+    const sky=document.createElement('canvas');
+    sky.className='sky';sky.setAttribute('aria-hidden','true');
+    el.closest('.hero').prepend(sky);
     const orb=el.querySelector('.orb'),say=el.querySelector('.say'),phrase=el.querySelector('.phrase');
     const samples=['Open Notepad','Type hello!','Scroll down','YouTube kholo','Point to Search','Open Calculator'];
     let n=0;
     function play(){
-      n=(n+1)%samples.length;phrase.textContent=samples[n];
+      n=(n+1)%samples.length;phrase.textContent=samples[n];el.dispatchEvent(new Event("pulse"));
       if(!reduced.matches){
         say.animate([{transform:'scale(.86) rotate(-5deg)'},{transform:'scale(1.08) rotate(3deg)',offset:.55},{transform:'none'}],{duration:530,easing:'ease-out'});
         el.querySelectorAll('.decor').forEach((s,i)=>{const a=i%2?1:-1;s.animate([{scale:1},{scale:1.22,rotate:22*a+'deg'},{scale:1}],{duration:650,easing:'ease-out'})});
@@ -150,10 +157,15 @@
     dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
     dialog.onclose=()=>{video.pause();document.body.classList.remove('modal-open')};
   }
-  const observer=new IntersectionObserver(entries=>entries.forEach(e=>{
-    if(e.isIntersecting){e.target.classList.add('in');observer.unobserve(e.target)}
-  }),{threshold:.08});
-  $$('[data-reveal]').forEach(el=>{el.classList.add('wait');observer.observe(el)});
+  // Use native scroll progress when available so deep links paint at their final position.
+  if(!CSS.supports('animation-timeline: view()')&&'IntersectionObserver' in window){
+    const observer=new IntersectionObserver(entries=>entries.forEach(e=>{
+      if(e.isIntersecting){e.target.classList.add('in');observer.unobserve(e.target)}
+    }),{rootMargin:'0px 0px 110px'});
+    $$('[data-reveal]').forEach(el=>{
+      if(el.getBoundingClientRect().top>=innerHeight){el.classList.add('wait');observer.observe(el)}
+    });
+  }
   let queued=false;
   function update(){
     queued=false;

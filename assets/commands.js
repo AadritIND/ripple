@@ -24,6 +24,12 @@
     ['Shortcuts','Press Tab','Asks to move keyboard focus to the next control.'],
     ['Hinglish','Notepad kholo aur likho Namaste','Opens Notepad and asks to enter “Namaste”.'],
     ['Apps','Open settings','Opens Windows Settings.'],
+    ['Apps','Open Documents','Shows your Documents folder in File Explorer.'],
+    ['Apps','Open Maps','Opens Google Maps in your default browser.'],
+    ['Shortcuts','Undo','Requests the active app’s undo shortcut.'],
+    ['Shortcuts','Next tab','Asks to switch to the next browser tab.'],
+    ['Shortcuts','Zoom in','Requests a closer view in apps that support the shortcut.'],
+    ['Shortcuts','Address bar','Asks to focus your browser’s address bar.'],
     ['Pointer','Stop','Cancels an active job. Completed actions stay in place.']
   ];
   const $=s=>document.querySelector(s);
@@ -73,7 +79,28 @@
     });
   }
   $('.no-results button').onclick=()=>{search.value='';current='All';paint();search.focus()};
-  document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==search){e.preventDefault();search.focus()}});
+  document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.target.matches('input,textarea,select')){e.preventDefault();search.focus()}});
+  const formats={
+    note:['Note text','Make waves.','Open Notepad and type ','Notepad kholo aur likho '],
+    search:['Search terms','Delhi weather','Search Google for ','Google pe '],
+    video:['Video topic','wave optics','Search YouTube for ','YouTube pe '],
+    type:['Text to insert','See you at six','Type ','Likho ']
+  };
+  const detail=$('#detail');
+  function build(){
+    const kind=$('#verb').value;
+    const [label,example,english,mixed]=formats[kind];
+    const hinglish=$('#language').value==='Hinglish';
+    const query=kind==='search'||kind==='video';
+    detail.placeholder=example;
+    $('#detail-label').textContent=label;
+    $('#built').textContent=(hinglish?mixed:english)+(detail.value.trim()||example)+(hinglish&&query?' search karo':'');
+    $('#builder-help').textContent=(query?'Check the search before it opens in your browser.':'Check the target and text before you approve.')+(hinglish?' For speech, enable local Whisper.':'');
+  }
+  $('#verb').onchange=()=>{detail.value='';build()};
+  $('#language').onchange=build;detail.oninput=build;
+  $('#copy-built').onclick=()=>copyPhrase($('#built').textContent,$('#copy-built'));
+  build();
   search.addEventListener('input',paint);
   paint();
 })();

@@ -3,15 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f5ff">
+  <meta name="theme-color" content="#080914">
   <title>Ripple — Give your voice a cursor</title>
   <meta name="description" content="Ripple is a voice assistant for Windows with a pointer of its own. Try a simulated desktop, see the commands and watch the launch film.">
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
   <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/night.css">
   <script defer src="release.js"></script>
   <script defer src="assets/site.js"></script>
   <script defer src="assets/orb.js"></script>
   <script defer src="assets/home.js"></script>
+  <script defer src="assets/interactions.js"></script>
 </head>
 <body data-page="index" id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -21,7 +23,7 @@
       <div class="wrap hero-grid">
         <div class="pitch">
           <div class="eyebrow intro"><span class="status"></span><span data-release-note="Available on Windows">Coming soon to Windows</span></div>
-          <h1><span class="line">Give your</span> <span class="line">voice a</span> <span class="line end"><em>cursor.</em><svg aria-hidden="true" viewBox="0 0 410 39" preserveAspectRatio="none"><path pathLength="1" d="M7 30Q139 -5 365 12Q383 14 398 21"/></svg></span></h1>
+          <h1><span class="line">Give your</span> <span class="line">voice a<span class="hertz" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span> <span class="line end"><em>cursor.</em><svg aria-hidden="true" viewBox="0 0 410 39" preserveAspectRatio="none"><path pathLength="1" d="M7 30Q139 -5 365 12Q383 14 398 21"/></svg></span></h1>
           <p class="lede">Open apps, click, and type with your voice. Ripple uses its own pointer, so yours stays put.</p>
           <div class="cta-row">
             <a class="btn primary" href="playground.html">Try the demo <span data-icon="up"></span></a>
@@ -62,6 +64,29 @@
         </a>
       </div>
     </div></section>
+    <section class="wave-lab" id="wave-lab">
+      <div class="wrap wave-inner">
+        <div class="wave-title" data-reveal>
+          <div><p class="eyebrow"><span data-icon="sound"></span>Live visualizer</p>
+          <h2>Make <em>waves.</em></h2></div>
+          <p>Move across the wave to bend it. Set the shape and pick a colour for the whole site.</p>
+        </div>
+        <div class="instrument" data-reveal>
+          <div class="scope"><canvas id="wave" aria-label="Interactive particle wave. Use the controls below to change its shape."></canvas>
+            <div class="scope-state"><span class="eyebrow">Simulated waveform</span><button type="button" class="pause-wave" aria-pressed="false"><i></i>Pause</button></div>
+          </div>
+          <div class="knobs">
+            <div class="palette" role="group" aria-label="Site colours">
+              <button data-tone="iris" aria-label="Iris" title="Iris"></button>
+              <button data-tone="glacier" aria-label="Glacier" title="Glacier"></button>
+              <button data-tone="solar" aria-label="Solar" title="Solar"></button>
+            </div>
+            <label>Height<input id="amplitude" type="range" min="10" max="95" value="67"><output for="amplitude">67%</output></label>
+            <label>Frequency<input id="frequency" type="range" min="30" max="200" value="90"><output for="frequency">90%</output></label>
+          </div>
+        </div>
+      </div>
+    </section>
     <section class="get-band"><div class="wrap" data-reveal>
       <p class="eyebrow"><span data-icon="win"></span><span data-release-note="Available for Windows">Coming soon to Windows</span></p>
       <h2>Ready to <em>Ripple?</em></h2>

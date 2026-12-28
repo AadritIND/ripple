@@ -10,7 +10,7 @@
       <header>${icon('note')} Notepad <small>−　□　×</small></header>
       <div><span class="written">Make waves.</span><i></i></div>
     </div>
-    <div class="mini-arrow">${arrow}<span>Ripple</span></div>
+    <div class="mini-arrow">${arrow('guide-arrow')}<span>Ripple</span></div>
     <div class="ask"><span>Type “Make waves.”?</span><b>Allow once</b></div>
     <div class="approved">${icon('check')} Approved</div>`;
   const story=document.querySelector('.choreo');

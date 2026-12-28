@@ -3,14 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f5ff">
+  <meta name="theme-color" content="#080914">
   <title>Playground · Ripple</title>
   <meta name="description" content="Try Ripple on a simulated desktop. Open a calculator, type a note, find a field or scroll without using a microphone.">
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
   <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/night.css">
   <script defer src="release.js"></script>
   <script defer src="assets/site.js"></script>
   <script defer src="assets/playground.js"></script>
+  <script defer src="assets/interactions.js"></script>
 </head>
 <body data-page="playground" id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -32,8 +34,9 @@
               <button data-demo="scroll"><span data-icon="down"></span><span>Scroll down</span></button>
             </div>
             <a class="text-link" href="commands.html">See all commands <span data-icon="up"></span></a>
+            <a class="quiet-link" href="#custom-note">Write your own note <span data-icon="down"></span></a>
           </div>
-          <div class="sim">
+          <div class="sim" id="simulator" tabindex="-1">
             <div class="desk" aria-label="Virtual desktop">
               <div class="desktop-wall"></div>
               <div class="app-layer"></div>
@@ -50,6 +53,33 @@
           </div>
         </div>
       </div>
+    </section>
+    <section class="wrap focus-section" id="custom-note">
+      <div class="focus-copy" data-reveal>
+        <span class="eyebrow"><span data-icon="type"></span>Custom demo</span>
+        <h2>Your words.<br><em>Its pointer.</em></h2>
+        <p>Write a short note. Ripple will open the simulated Notepad above and wait for your approval before typing.</p>
+      </div>
+      <form class="glass workbench" id="demo-form" data-reveal autocomplete="off">
+        <label for="note-input">Your note <output id="length">0 / 60</output></label>
+        <input type="text" id="note-input" placeholder="Meet at the pool at six." maxlength="60" required>
+        <div class="samples"><button type="button">Make waves.</button><button type="button">Project due Friday</button><button type="button">Kal milte hain!</button></div>
+        <button class="btn primary">Run on desktop <span data-icon="up"></span></button>
+        <small>This demo runs in this tab. Leave out private details.</small>
+      </form>
+    </section>
+    <section class="wrap practice" data-reveal>
+      <p class="eyebrow"><span data-icon="cursor"></span>Practice round</p>
+      <h2>Try all <em>four.</em></h2>
+      <div class="practice-meter"><span></span></div>
+      <p class="tasks-count" role="status"></p>
+      <div class="tasks">
+        <button data-task="note"><span data-icon="note"></span>Approve a note</button>
+        <button data-task="calculator"><span data-icon="plus"></span>Finish a calculation</button>
+        <button data-task="point"><span data-icon="cursor"></span>Find Search</button>
+        <button data-task="scroll"><span data-icon="down"></span>Scroll the list</button>
+      </div>
+      <button class="text-link" id="clear-progress">Start over <span data-icon="repeat"></span></button>
     </section>
     <section class="get-band"><div class="wrap" data-reveal>
       <p class="eyebrow"><span data-icon="win"></span><span data-release-note="Available for Windows">Coming soon to Windows</span></p>

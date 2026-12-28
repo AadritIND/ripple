@@ -3,14 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f5ff">
+  <meta name="theme-color" content="#080914">
   <title>Command guide · Ripple</title>
   <meta name="description" content="Explore example Ripple voice commands for opening apps, using the pointer, typing, shortcuts, searches and Hinglish.">
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
   <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/night.css">
   <script defer src="release.js"></script>
   <script defer src="assets/site.js"></script>
   <script defer src="assets/commands.js"></script>
+  <script defer src="assets/interactions.js"></script>
 </head>
 <body data-page="commands" id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -25,10 +27,28 @@
         </div>
         <div class="finder"><span data-icon="search"></span><input id="search" aria-label="Search commands" type="search" placeholder="Search commands…" autocomplete="off"><kbd>/</kbd></div>
         <div class="filters" role="group" aria-label="Filter commands"></div>
+        <div class="jump-builder"><a class="text-link" href="#builder">Build a command <span data-icon="down"></span></a></div>
         <div class="count" role="status"></div>
         <div class="command-grid"></div>
         <div class="no-results" hidden><h3>No matching commands.</h3><button type="button" class="btn primary">Clear filters</button></div>
         <div class="toast" role="status"></div>
+      </div>
+    </section>
+    <section class="wrap focus-section" id="builder">
+      <div class="focus-copy" data-reveal>
+        <span class="eyebrow"><span data-icon="type"></span>Command builder</span>
+        <h2>Make it <em>yours.</em></h2>
+        <p>Choose a task, add the details and copy the phrase into Ripple’s text bar. Switch languages to compare English and Hinglish.</p>
+      </div>
+      <div class="glass workbench" data-reveal>
+        <div class="dual">
+          <label>Task<select id="verb"><option value="note">New note</option><option value="search">Web search</option><option value="video">Video search</option><option value="type">Fill a field</option></select></label>
+          <label>Language<select id="language"><option>English</option><option>Hinglish</option></select></label>
+        </div>
+        <label for="detail" id="detail-label">Note text</label>
+        <input id="detail" type="text" maxlength="90" autocomplete="off" placeholder="Make waves.">
+        <div class="phrase-preview"><span data-icon="sound"></span><output id="built" for="verb language detail"></output><button id="copy-built" aria-label="Copy your command" data-icon="copy"></button></div>
+        <small id="builder-help"></small>
       </div>
     </section>
     <section class="get-band"><div class="wrap" data-reveal>

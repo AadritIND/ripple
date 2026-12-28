@@ -54,6 +54,15 @@
     color+=vec3(.36,.42,.44)*window;
     vec2 other=turn(-.8)*refl.xy;
     color+=vec3(.45,.49,.52)*bell((other.x+.884)*18.)*bell((other.y-.026)*6.2)*smoothstep(-.84,-.24,refl.z);
+    float angle=atan(p.y,p.x);
+    float sweep=.54+.46*sin(3.*angle+t*.76);
+    float path=length(p)+.062*sin(angle*4.+t*.74)+.045*cos(angle*5.-t);
+    vec3 sheen=mix(vec3(.59,.41,1.),vec3(.21,1.,1.),sweep);
+    color=pow(max(color,vec3(.001)),vec3(1.37,1.38,1.08));
+    color=mix(color,color.bgr*.23+vec3(.07,.66,1.)*.87,.77*bell((band-.18)*5.)*smoothstep(.25,.72,abs(p.x)));
+    color+=sheen*(.13*bell((path-.643)*29.)+.24*bell((path-.715)*42.)+.33*bell((path-.768)*77.))*smoothstep(.02,.75,sweep);
+    color+=vec3(.16,.67,1.)*pow(sat(1.-n.z),1.42);
+    color+=vec3(.19,.14,.34)*bell((n.z-.35)*19.);
     return color;
   }
   void main(){
@@ -85,7 +94,7 @@
       if(i>2.)bar=1.;
       obj=mix(obj,bar,mood);
     }
-    c=mix(c,vec3(.99,.394,.736),.54*bell(length((e-vec2(.104,.197))*vec2(.89,1.4))*10.)*(1.-mood));
+    c=mix(c,vec3(.99,.394,.736),.39*bell(length((e-vec2(.104,.197))*vec2(.89,1.4))*10.)*(1.-mood));
     c*=1.-.22*bell((obj+.014)*39.);
     c+=.22*bell((obj-.004)*95.)*smoothstep(.026,.085,e.y);
     vec3 eyes=vec3(.049,.022,.103)+vec3(.082,.07,.092)*bell((obj+.014)*53.)*smoothstep(-.1,.02,-e.y);
@@ -98,21 +107,26 @@
     const canvas=box.querySelector('canvas');
     const gl=canvas.getContext('webgl',{alpha:true,premultipliedAlpha:false,antialias:false});
     if(!gl) return;
-    const prog=gl.createProgram();
-    for(const [kind,text] of [[gl.VERTEX_SHADER,vert],[gl.FRAGMENT_SHADER,frag]]) {
-      const sh=gl.createShader(kind);
-      gl.shaderSource(sh,text); gl.compileShader(sh);
-      if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS)){console.warn(gl.getShaderInfoLog(sh));return;}
-      gl.attachShader(prog,sh);
+    const uniforms={};
+    function compile(){
+      const prog=gl.createProgram();
+      for(const [kind,text] of [[gl.VERTEX_SHADER,vert],[gl.FRAGMENT_SHADER,frag]]) {
+        const sh=gl.createShader(kind);
+        gl.shaderSource(sh,text); gl.compileShader(sh);
+        if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS)){console.warn(gl.getShaderInfoLog(sh));return false;}
+        gl.attachShader(prog,sh);
+      }
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog,gl.LINK_STATUS))return false;
+      gl.useProgram(prog);
+      gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+      const pt=gl.getAttribLocation(prog,'pt'); gl.enableVertexAttribArray(pt);
+      gl.vertexAttribPointer(pt,2,gl.FLOAT,false,0,0);
+      for(const key of ['t','blink','look','press','mood'])uniforms[key]=gl.getUniformLocation(prog,key);
+      return true;
     }
-    gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog,gl.LINK_STATUS))return;
-    gl.useProgram(prog);
-    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
-    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
-    const pt=gl.getAttribLocation(prog,'pt'); gl.enableVertexAttribArray(pt);
-    gl.vertexAttribPointer(pt,2,gl.FLOAT,false,0,0);
-    const uniforms={}; for(const key of ['t','blink','look','press','mood'])uniforms[key]=gl.getUniformLocation(prog,key);
+    if(!compile())return;
     const reduce=matchMedia('(prefers-reduced-motion: reduce)');
     let x=0,y=0,tx=-.18,ty=0,active=false,mood=0,tap=-4000,prev=0,raf=0;
     function resize(){
@@ -121,6 +135,7 @@
       gl.viewport(0,0,width,width); draw(performance.now(),true);
     }
     function draw(now,once=false){
+      if(gl.isContextLost())return;
       if(!once)raf=0;
       const still=reduce.matches,dt=now-tap,t=still?.5:now*.001;
       if(now-prev>23||once){
@@ -151,8 +166,12 @@
     new IntersectionObserver(([entry])=>{active=entry.isIntersecting;if(active)draw(performance.now(),true)}).observe(box);
     document.addEventListener('visibilitychange',()=>draw(performance.now(),true));
     reduce.addEventListener('change',()=>draw(performance.now(),true));
-    canvas.addEventListener('webglcontextlost',()=>box.classList.remove('rendered'));
-    canvas.addEventListener('webglcontextrestored',()=>location.reload());
+    canvas.addEventListener('webglcontextlost',e=>{
+      e.preventDefault();
+      cancelAnimationFrame(raf);raf=0;
+      box.classList.remove('rendered');
+    });
+    canvas.addEventListener('webglcontextrestored',()=>{if(compile())resize()});
   }
   document.querySelectorAll('.orb').forEach(init);
 })();
