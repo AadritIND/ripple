@@ -3,17 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7faff">
-  <title>Ripple — Give your voice a cursor</title>
+  <meta name="theme-color" content="#91d7ff">
+  <title>Ripple · You talk. It clicks.</title>
   <meta name="description" content="Ripple is a voice assistant for Windows with a pointer of its own. Try a simulated desktop, see the commands and watch the launch film.">
-  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="icon" type="image/x-icon" href="assets/Ripple.ico">
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/interface.css">
+  <link rel="stylesheet" href="assets/sky.css">
   <script defer src="release.js"></script>
   <script defer src="assets/site.js"></script>
-  <script defer src="assets/scene.js"></script>
   <script defer src="assets/home.js"></script>
   <script defer src="assets/interactions.js"></script>
+  <script defer src="assets/scene.js"></script>
 </head>
 <body data-page="index" id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -22,18 +23,18 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div class="pitch">
-          <div class="eyebrow intro"><i></i><span data-release-note="Available on Windows">Coming soon to Windows</span></div>
-          <h1><span class="line">Give your voice</span> <span class="line end">a <em>cursor.</em></span></h1>
-          <p class="lede">Tell Ripple to open apps, click, and type. It’s got its own pointer. Yours can chill.</p>
+          <div class="eyebrow intro"><span data-icon="win"></span><span data-release-note="Available on Windows">Coming soon to Windows</span></div>
+          <h1><span class="line">You talk.</span> <span class="line end"><em>It clicks.</em><svg aria-hidden="true" viewBox="0 0 440 34" fill="none"><path pathLength="1" d="M6 27Q195 -9 433 16Q325 13 246 28"/></svg></span></h1>
+          <p class="lede">Ripple is your Windows voice assistant. Open apps, click and type with your voice. Your mouse can finally touch grass.</p>
           <div class="cta-row">
-            <a class="btn primary" href="playground.html">Try the demo <span data-icon="right"></span></a>
-            <button class="watch" type="button" data-film><span class="play-circle" data-icon="play"></span>Watch film <small>0:32</small></button>
+            <a class="btn primary" href="playground.html">Try playground <span data-icon="right"></span></a>
+            <button class="watch" type="button" data-film><span class="play-circle" data-icon="play"></span>Watch trailer <small>0:32</small></button>
           </div>
         </div>
-        <div class="art"></div>
+        <div class="art" role="group" aria-label="Interactive command previews"></div>
       </div>
-      <div class="wrap examples" role="group" aria-label="Preview a voice command"></div>
     </section>
+    <div class="runway" aria-label="Apps and services in the command guide"></div>
     <section class="story wrap" id="how">
       <div class="story-label" data-reveal><p class="eyebrow"><span data-icon="sound"></span>How Ripple works</p><h2>Say less. <em>Literally.</em></h2></div>
       <div class="choreo">
@@ -41,35 +42,60 @@
           <div class="snapshot"><div class="desk-preview"></div><div class="step-meter"><i></i><i></i><i></i></div></div>
         </div>
         <div class="steps">
-          <article><span>01 / 03</span><h3>One line does it.</h3><p>Try “Open Notepad and type Make waves.” In the library? Type the same request instead.</p></article>
-          <article><span>02 / 03</span><h3>Two cursors. Zero drama.</h3><p>Ripple opens Notepad and points to the text area. Your cursor stays right where you left it.</p></article>
-          <article><span>03 / 03</span><h3>Your call.</h3><p>Check the text and the target. Choose “Allow once” and watch the words appear. Changed your mind? Hit Cancel.</p><a class="text-link" href="playground.html?demo=note">Try it yourself <span data-icon="up"></span></a></article>
+          <article><span>01 / 03</span><h3>Say the word.</h3><p>Try “Open Notepad and type Make waves.” In the library? Type the same request instead.</p></article>
+          <article><span>02 / 03</span><h3>Watch it move.</h3><p>Ripple finds Search on the Windows taskbar, types Notepad and clicks the result. It can move your mouse to make the click.</p></article>
+          <article><span>03 / 03</span><h3>You get the last word.</h3><p>Check the text and the target. Choose “Allow once” and watch the words appear. Changed your mind? Hit Cancel.</p><a class="text-link" href="playground.html?demo=note">Try it yourself <span data-icon="up"></span></a></article>
         </div>
       </div>
     </section>
     <section class="features"><div class="wrap">
-      <div class="feature-title" data-reveal><h2>Made for <em>your desktop.</em></h2><a class="btn outline" href="commands.html">All commands <span data-icon="right"></span></a></div>
+      <div class="feature-title" data-reveal><h2>What’s in <em>the kit?</em></h2><a class="btn outline" href="commands.html">All commands <span data-icon="right"></span></a></div>
       <div class="tiles">
+        <a data-reveal class="tile music" href="commands.html?q=Spotify">
+          <div class="tile-visual vinyl"><div class="record"><span data-logo="Spotify"></span></div><span class="track">“Open Spotify”</span></div>
+          <h3>Pass the aux. <span data-icon="up"></span></h3><p>Ask for a song by title and artist in Spotify. Yes, the same one you played 43 times yesterday.</p>
+        </a>
         <a data-reveal class="tile bilingual" href="commands.html?filter=Hinglish">
           <div class="tile-visual speech"><span>Open YouTube</span><span>YouTube kholo</span></div>
           <h3>Hinglish? Easy. <span data-icon="up"></span></h3><p>“Open YouTube” or “YouTube kholo”? Both work with local Whisper.</p>
         </a>
         <a data-reveal class="tile typing" href="faq.html#keyboard">
           <div class="tile-visual keys"><b>Ctrl</b><b>Alt</b><b>R</b></div>
-          <h3>Mic off. <span data-icon="up"></span></h3><p>Not in the mood to talk? Hit Ctrl + Alt + R to type your request.</p>
+          <h3>Library mode. <span data-icon="up"></span></h3><p>Ctrl + Alt + R opens the text bar. Spare the whole library your search history.</p>
         </a>
         <a data-reveal class="tile local" href="faq.html#privacy">
-          <div class="tile-visual safe"><span data-icon="shield"></span></div>
+          <div class="tile-visual safe"><img src="assets/lock.webp" loading="lazy" alt=""></div>
           <h3>Keep it local. <span data-icon="up"></span></h3><p>Offline English recognition runs on your PC. Online transcription is optional.</p>
         </a>
       </div>
     </div></section>
+    <section class="confessions" aria-labelledby="confess">
+      <div class="wrap">
+        <div class="confess-copy" data-reveal>
+          <p class="eyebrow"><span data-icon="cursor"></span> Desktop confessions</p>
+          <h2 id="confess">Pick your <em>red flag.</em></h2>
+          <div class="habits" role="group" aria-label="Pick a desktop habit">
+            <button type="button" aria-pressed="true"><span data-logo="Chrome"></span>I hoard tabs</button>
+            <button type="button" aria-pressed="false"><span data-logo="Explorer"></span>I lose every file</button>
+            <button type="button" aria-pressed="false"><span data-logo="Calculator"></span>I double-check 7 × 8</button>
+            <button type="button" aria-pressed="false"><span data-logo="YouTube"></span>One more Short</button>
+          </div>
+        </div>
+        <div class="reaction" data-reveal>
+          <article aria-live="polite" aria-atomic="true">
+            <header><img src="assets/Ripple.ico" width="35" alt="">Ripple<span></span></header>
+            <p></p>
+            <a class="recovery"></a>
+          </article>
+        </div>
+      </div>
+    </section>
     <section class="wave-lab" id="wave-lab">
       <div class="wrap wave-inner">
         <div class="wave-title" data-reveal>
           <div><p class="eyebrow"><span data-icon="sound"></span>Live visualizer</p>
           <h2>Make <em>waves.</em></h2></div>
-          <p>Go on, mess with the wave. Drag to bend it, then pick a colour for the whole site.</p>
+          <p>Drag the wave, turn up the frequency or remix the site colours. Your mic stays off.</p>
         </div>
         <div class="instrument" data-reveal>
           <div class="scope"><canvas id="wave" aria-label="Interactive particle wave. Use the controls below to change its shape."></canvas>

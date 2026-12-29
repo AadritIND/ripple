@@ -3,16 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7faff">
+  <meta name="theme-color" content="#91d7ff">
   <title>Playground · Ripple</title>
   <meta name="description" content="Try Ripple on a simulated desktop. Open a calculator, type a note, find a field or scroll without using a microphone.">
-  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="icon" type="image/x-icon" href="assets/Ripple.ico">
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/interface.css">
+  <link rel="stylesheet" href="assets/sky.css">
   <script defer src="release.js"></script>
   <script defer src="assets/site.js"></script>
   <script defer src="assets/playground.js"></script>
   <script defer src="assets/interactions.js"></script>
+  <script defer src="assets/scene.js"></script>
 </head>
 <body data-page="playground" id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -21,9 +23,10 @@
     <section class="lab page-pad">
       <div class="wrap">
         <div class="lab-head">
-          <h1>Play<em>ground.</em></h1>
-          <p>Pick a command and see what happens. It’s a simulated desktop, so your real tabs are safe. Your mic stays off.</p>
+          <div><span class="eyebrow"><span data-icon="cursor"></span>Interactive demo</span><h1>Play<em>ground.</em></h1></div>
+          <p>Try a command on a simulated desktop. Mic off. All 72 of your real tabs are safe.</p>
         </div>
+        <div class="studio-bar"><b><img src="assets/Ripple.ico" width="25" alt=""> Ripple Desktop</b><span>Simulation</span><a href="#quests" class="score">0 / 4 quests</a></div>
         <div class="play-area">
           <div class="panel">
             <div class="eyebrow"><span data-icon="sound"></span> Pick a command</div>
@@ -46,7 +49,7 @@
                 <div><button type="button" data-cancel>Cancel</button><button type="button" data-approve>Allow once</button></div>
               </div>
             </div>
-            <div class="controls"><div class="feed"><img src="assets/mark.svg" width="27" alt=""><span class="result" role="status" aria-live="polite"></span></div>
+            <div class="controls"><div class="feed"><img src="assets/Ripple.ico" width="27" alt=""><span class="result" role="status" aria-live="polite"></span></div>
               <button type="button" class="again" aria-label="Replay command" title="Replay command" data-icon="repeat"></button>
               <button type="button" class="reset" aria-label="Reset desktop" title="Reset desktop" data-icon="close"></button>
             </div>
@@ -58,7 +61,7 @@
       <div class="focus-copy" data-reveal>
         <span class="eyebrow"><span data-icon="type"></span>Custom demo</span>
         <h2>Drop <em>a line.</em></h2>
-        <p>Write a reminder for future you. Ripple will open the demo Notepad above and wait for your approval before typing.</p>
+        <p>Leave future you a reminder. “Kal se pakka” hasn’t worked so far. Ripple will open the demo Notepad above and wait for your approval before typing.</p>
       </div>
       <form class="surface workbench" id="demo-form" data-reveal autocomplete="off">
         <label for="note-input">Your note <output id="length">0 / 60</output></label>
@@ -68,7 +71,7 @@
         <small>This demo runs in this tab. Leave out private details.</small>
       </form>
     </section>
-    <section class="wrap practice" data-reveal>
+    <section class="wrap practice" id="quests" data-reveal>
       <p class="eyebrow"><span data-icon="cursor"></span>Side quests</p>
       <h2>Can you go <em>4 for 4?</em></h2>
       <div class="practice-meter"><span></span></div>
@@ -83,7 +86,7 @@
     </section>
     <section class="get-band"><div class="wrap" data-reveal>
       <p class="eyebrow"><span data-icon="win"></span><span data-release-note="Available for Windows">Coming soon to Windows</span></p>
-      <h2>Ready to <em>Ripple?</em></h2>
+      <h2>Ready for <em>Windows?</em></h2>
       <a class="btn dark" href="download.html">Get Ripple <span data-icon="up"></span></a>
     </div></section>
   </main>

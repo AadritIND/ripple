@@ -30,6 +30,9 @@
     ['Shortcuts','Next tab','Asks to switch to the next browser tab.'],
     ['Shortcuts','Zoom in','Requests a closer view in apps that support the shortcut.'],
     ['Shortcuts','Address bar','Asks to focus your browser’s address bar.'],
+    ['Apps','Play Paper City by River on Spotify','Searches your Spotify app, clicks Play for the exact song and checks playback.'],
+    ['Apps','Search Spotify for Blue Moon','Types the title into Spotify and leaves the results open.'],
+    ['Hinglish','Spotify par Paper City chalao','Searches Spotify and plays the matching song after you approve.'],
     ['Pointer','Stop','Cancels an active job. Completed actions stay in place.']
   ];
   const $=s=>document.querySelector(s);
@@ -37,6 +40,14 @@
   const param=new URLSearchParams(location.search).get('filter');
   let current=Object.hasOwn(tags,param)?param:'All';
   const search=$('#search'),grid=$('.command-grid');
+  search.value=new URLSearchParams(location.search).get('q')||'';
+  $('#shuffle').onclick=()=>{
+    const choices=data.filter(([group,phrase])=>phrase!==search.value&&(current==='All'||group===current));
+    if(!choices.length)return;
+    search.value=choices[Math.floor(Math.random()*choices.length)][1];
+    paint();
+    grid.scrollIntoView({block:'center'});
+  };
   let timer;
   async function copyPhrase(text,button){
     try {
@@ -71,12 +82,15 @@
       card.style.setProperty('--i',Math.min(i,8));card.dataset.group=group;
       card.innerHTML=`<div><span class="tag">${icon(tags[group])} ${group}</span><button type="button" aria-label="Copy command" title="Copy command">${icon('copy')}</button></div>
         <h3></h3><p></p>${demo?'<a class="text-link" href="playground.html?demo='+demo+'">Try it '+icon('up')+'</a>':''}`;
+      const app=/Spotify|YouTube|Google|Calculator|Notepad/i.exec(phrase);
+      if(app)card.querySelector('.tag svg').outerHTML='<span data-logo="'+app[0]+'"></span>';
       card.querySelector('h3').textContent=phrase;card.querySelector('p').textContent=desc;
       const button=card.querySelector('button');
       button.setAttribute('aria-label','Copy '+phrase);
       button.onclick=()=>copyPhrase(phrase,button);
       grid.append(card);
     });
+    window.rippleUI.fillLogos?.(grid);
   }
   $('.no-results button').onclick=()=>{search.value='';current='All';paint();search.focus()};
   document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.target.matches('input,textarea,select')){e.preventDefault();search.focus()}});

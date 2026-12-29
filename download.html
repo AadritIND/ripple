@@ -3,16 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7faff">
+  <meta name="theme-color" content="#91d7ff">
   <title>Get Ripple · Windows</title>
   <meta name="description" content="Check Ripple’s release status and Windows system requirements, or explore the interactive demo before launch.">
-  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="icon" type="image/x-icon" href="assets/Ripple.ico">
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/interface.css">
+  <link rel="stylesheet" href="assets/sky.css">
   <script defer src="release.js"></script>
   <script defer src="assets/site.js"></script>
-  <script defer src="assets/scene.js"></script>
   <script defer src="assets/interactions.js"></script>
+  <script defer src="assets/scene.js"></script>
 </head>
 <body data-page="download" id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -23,27 +24,27 @@
         <div class="pitch">
           <div class="intro eyebrow"><span data-icon="win"></span> Ripple for Windows <span data-version></span></div>
           <h1><span class="line" data-release-note="Get">Coming</span> <span class="line end"><em data-release-note="Ripple.">soon.</em></span></h1>
-          <p class="lede" data-release-note="Download Ripple for your Windows PC. Extract the ZIP, keep the Speech folder beside Ripple.exe, and launch the app.">We’re still cooking. The Windows download will drop right here. Until then, the demo’s all yours.</p>
+          <p class="lede" data-release-note="Download the Windows build and follow the setup guide below. Check the package contents before you run it.">We’re still cooking. The Windows build will drop here. Refreshing every 12 seconds won’t make us code faster.</p>
           <div class="cta-row"><a class="btn primary" data-release-link aria-disabled="true"><span data-icon="download"></span>Coming soon</a>
           <a class="text-link" href="playground.html">Try the demo <span data-icon="up"></span></a></div>
         </div>
-        <div class="art"></div>
+        <div class="package"><img class="app-stamp" src="assets/Ripple.ico" alt="Ripple app icon"><img class="folder-art" src="assets/folder.webp" alt=""><span class="package-label">Ripple</span><a href="#plan" class="package-plan"><span data-icon="sound"></span> Plan your setup <span data-icon="down"></span></a></div>
       </div>
     </section>
-
-    <section class="wrap system">
+    <nav class="quick-start wrap" aria-label="Download guide"><a href="#requirements"><span data-icon="win"></span>Requirements</a><a href="#plan"><span data-icon="sound"></span>Setup planner</a><a href="#install"><span data-icon="note"></span>Install guide</a></nav>
+    <section class="wrap system" id="requirements">
       <h2 data-reveal>What you’ll <em>need.</em></h2>
       <div class="specs" data-reveal>
-        <article><span data-icon="win"></span><h3>64-bit Windows</h3><p>With .NET Framework 4.8. The app runs from the extracted folder.</p></article>
+        <article><span data-icon="win"></span><h3>64-bit Windows</h3><p>Use .NET Framework 4.8 and keep the Search icon or box visible on the taskbar.</p></article>
         <article><span data-icon="mic"></span><h3>A microphone</h3><p>Use it for voice commands, or switch to the text bar at any time.</p></article>
-        <article><span data-icon="sound"></span><h3>Your language</h3><p>Offline English is included. Hindi and Hinglish need a one-time local Whisper download.</p></article>
+        <article><span data-icon="sound"></span><h3>English or Hinglish</h3><p>Offline English is included. Hindi and Hinglish need a one-time local Whisper download.</p></article>
       </div>
       <a class="text-link" href="faq.html">Read the FAQ <span data-icon="up"></span></a>
     </section>
     <section class="wrap focus-section" id="plan">
       <div class="focus-copy" data-reveal>
         <span class="eyebrow"><span data-icon="sound"></span>Setup planner</span>
-        <h2>Choose your <em>setup.</em></h2>
+        <h2>Pick your <em>loadout.</em></h2>
         <p>Pick how you’ll use Ripple and see how much space the extras need. You can switch things up later.</p>
       </div>
       <div class="surface workbench setup" data-reveal>
@@ -56,10 +57,10 @@
     </section>
     <section class="wrap setup-steps" id="install">
       <span class="eyebrow">Installation guide</span>
-      <h2>Your first <em>minute.</em></h2>
+      <h2>From file to <em>first click.</em></h2>
       <ol>
-        <li data-reveal><h3>Extract the ZIP.</h3><p>When the download is available, save it and extract the entire folder. Keep the <b>Speech</b> folder beside <b>Ripple.exe</b>.</p></li>
-        <li data-reveal><h3>Choose an input.</h3><p>Launch Ripple. It starts listening for English. Click the orb for text mode, or right-click it to choose a microphone and transcription settings.</p></li>
+        <li data-reveal><h3>Open the package.</h3><p>If you get a ZIP, extract it first. For the installer, run <b>Ripple-Desktop-Setup.exe</b>, choose your settings and select <b>Install and start Ripple</b>. For a portable build, keep the <b>Speech</b> folder beside <b>Ripple.exe</b>.</p></li>
+        <li data-reveal><h3>Choose an input.</h3><p>Open Ripple from Start, or launch <b>Ripple.exe</b> in the portable folder. Click the orb for text mode, or right-click it to choose a microphone and transcription settings.</p></li>
         <li data-reveal><h3>Say “Open Calculator.”</h3><p>Watch the app open. For text entry or a click, check the target and choose <b>Allow once</b>. Say “stop” to cancel a task in progress.</p></li>
       </ol>
       <div class="setup-links"><a class="text-link" href="faq.html">Setup questions <span data-icon="up"></span></a><a class="text-link" href="privacy.html">Privacy Policy</a><a class="text-link" href="terms.html">Terms &amp; Conditions</a></div>

@@ -30,7 +30,7 @@
     sparkle:'<path stroke="currentColor" stroke-width="4.3" d="M12 2v20M2 12h20M5 5l14 14M5 19 19 5"/>'
   };
   const icon = (id,cls='')=>'<svg class="ic '+cls+'" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">'+icons[id]+'</svg>';
-  const brand='<a class="brand" href="index.html" aria-label="Ripple home"><img src="assets/mark.svg" width="52" height="50" alt="">Ripple</a>';
+  const brand='<a class="brand" href="index.html" aria-label="Ripple home"><img src="assets/Ripple.ico" width="52" height="50" alt="">Ripple</a>';
   const links = [['index','Home'],['playground','Playground'],['commands','Commands'],['faq','FAQ']];
   const here = document.body.dataset.page;
   if(location.protocol!=='file:'&&!reduced.matches){
@@ -45,9 +45,9 @@
   const waves='<span class="bars" aria-hidden="true">'+[8,16,25,14,23,11,18,7].map((h,i)=>'<i style="--i:'+i+';--h:'+h*4+'%"></i>').join('')+'</span>';
   window.rippleUI={icon,waves,ready,reduced};
   $('.mast').innerHTML=`<div class="wrap mast-inner">${brand}
-    <nav id="nav" aria-label="Main">${links.map(route).join('')}<a class="mobile-get" href="download.html">Get Ripple ${icon('download')}</a></nav>
+    <nav id="nav" aria-label="Main">${links.map(route).join('')}<a class="mobile-get" href="download.html">${icon('download')} Get Ripple</a></nav>
     <div class="mast-buttons"><button type="button" class="sound magnet" aria-label="Interface sounds" title="Turn interface sounds on" aria-pressed="false">${icon('sound')}</button>
-      <a class="btn dark compact" href="download.html">Get Ripple ${icon('download')}</a>
+      <a class="btn dark compact" href="download.html">${icon('download')} Get Ripple</a>
       <button type="button" class="menu" aria-label="Open navigation" aria-controls="nav" aria-expanded="false">${icon('menu')}</button>
     </div></div>`;
   $('footer').innerHTML=`<div class="wrap foot-top">${brand}<nav aria-label="Footer">${[...links,['download','Download']].map(route).join('')}</nav><a href="#top" class="totop" aria-label="Back to top">${icon('down')}</a></div><div class="wrap foot-bottom"><span>© ${new Date().getFullYear()} Ripple</span><div class="fineprint"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a></div></div>`;
@@ -72,7 +72,7 @@
   function paintSound(){
     sound.setAttribute('aria-pressed',enabled);
     sound.title='Turn interface sounds '+(enabled?'off':'on');
-    sound.innerHTML=icon('sound');
+    sound.innerHTML=icon(enabled?'sound':'mute');
   }
   function clickFx(heavy=false){
     if(!enabled||!window.AudioContext)return;

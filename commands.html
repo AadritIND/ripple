@@ -3,16 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7faff">
+  <meta name="theme-color" content="#91d7ff">
   <title>Command guide · Ripple</title>
   <meta name="description" content="Explore example Ripple voice commands for opening apps, using the pointer, typing, shortcuts, searches and Hinglish.">
-  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="icon" type="image/x-icon" href="assets/Ripple.ico">
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/interface.css">
+  <link rel="stylesheet" href="assets/sky.css">
   <script defer src="release.js"></script>
   <script defer src="assets/site.js"></script>
   <script defer src="assets/commands.js"></script>
   <script defer src="assets/interactions.js"></script>
+  <script defer src="assets/scene.js"></script>
 </head>
 <body data-page="commands" id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -22,15 +24,15 @@
       <div class="wrap">
         <div class="page-title">
           <p class="eyebrow"><span data-icon="mic"></span>Command guide</p>
-          <h1>What can I <em>say?</em></h1>
-          <p class="lede">Steal a line from the list or build your own in English or Hinglish.</p>
+          <h1>Steal my <em>lines.</em></h1>
+          <p class="lede">Copy a command, launch a demo or make your own in English or Hinglish.</p>
         </div>
         <div class="finder"><span data-icon="search"></span><input id="search" aria-label="Search commands" type="search" placeholder="Search commands…" autocomplete="off"><kbd>/</kbd></div>
         <div class="filters" role="group" aria-label="Filter commands"></div>
-        <div class="jump-builder"><a class="text-link" href="#builder">Build a command <span data-icon="down"></span></a></div>
+        <div class="jump-builder"><button class="text-link" id="shuffle" type="button"><span data-icon="repeat"></span> Surprise me</button><a class="text-link" href="#builder">Build a command <span data-icon="down"></span></a></div>
         <div class="count" role="status"></div>
         <div class="command-grid"></div>
-        <div class="no-results" hidden><h3>No hits. Try a shorter phrase?</h3><button type="button" class="btn primary">Clear filters</button></div>
+        <div class="no-results" hidden><h3>Even Ripple’s confused. Try a shorter phrase.</h3><button type="button" class="btn primary">Clear filters</button></div>
         <div class="toast" role="status"></div>
       </div>
     </section>
@@ -53,7 +55,7 @@
     </section>
     <section class="get-band"><div class="wrap" data-reveal>
       <p class="eyebrow"><span data-icon="win"></span><span data-release-note="Available for Windows">Coming soon to Windows</span></p>
-      <h2>Ready to <em>Ripple?</em></h2>
+      <h2>Put those lines <em>to work.</em></h2>
       <a class="btn dark" href="download.html">Get Ripple <span data-icon="up"></span></a>
     </div></section>
   </main>
